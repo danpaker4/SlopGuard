@@ -2,6 +2,17 @@
   "rules": {
     "@stylistic/no-multiple-empty-lines": ["error", { "max": 1, "maxEOF": 0 }],
     "@stylistic/no-trailing-spaces": "error",
-    "@stylistic/semi": ["error", "always"]
+    "@stylistic/semi": ["error", "always"],
+    "eqeqeq": "error",
+    "import-x/no-cycle": "error",
+    "import-x/no-self-import": "error",
+    "max-lines": ["error", { "max": 300, "skipComments": true, "skipBlankLines": true }],
+    "no-console": ["error", { "allow": ["warn", "error", "info"] }],
+    "promise/always-return": "error",
+    "promise/catch-or-return": "error",
+    "promise/no-return-wrap": "error",
+    "promise/param-names": "error",
+    "sonarjs/todo-tag": "error",
+    "unused-imports/no-unused-imports": "error"
   }
 }

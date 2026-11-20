@@ -1,6 +1,36 @@
 {
   "extends": ["../rules.json"],
+  "plugins": ["eslint", "unicorn", "typescript", "oxc", "import", "promise"],
   "jsPlugins": [
-    { "name": "@stylistic", "specifier": "@stylistic/eslint-plugin" }
+    { "name": "@stylistic", "specifier": "@stylistic/eslint-plugin" },
+    { "name": "sonarjs", "specifier": "eslint-plugin-sonarjs" },
+    { "name": "ts-eslint", "specifier": "@typescript-eslint/eslint-plugin" },
+    { "name": "unused-imports", "specifier": "eslint-plugin-unused-imports" }
+  ],
+  "rules": {
+    "import/default": "off",
+    "import/namespace": "off",
+    "no-unused-vars": ["error", {
+      "argsIgnorePattern": "^_",
+      "varsIgnorePattern": "^_",
+      "caughtErrorsIgnorePattern": "^_"
+    }],
+    "promise/no-callback-in-promise": "off",
+    "promise/no-new-statics": "off",
+    "promise/valid-params": "off"
+  },
+  "overrides": [
+    {
+      "files": ["**/*.{ts,tsx,mts,cts}"],
+      "rules": {
+        "@typescript-eslint/explicit-function-return-type": "error",
+        "@typescript-eslint/explicit-module-boundary-types": "error",
+        "@typescript-eslint/no-floating-promises": "error",
+        "@typescript-eslint/no-misused-promises": "error",
+        "@typescript-eslint/no-non-null-assertion": "error",
+        "@typescript-eslint/no-unsafe-type-assertion": "error",
+        "ts-eslint/member-ordering": "error"
+      }
+    }
   ]
 }
