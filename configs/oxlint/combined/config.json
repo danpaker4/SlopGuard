@@ -1,3 +1,0 @@
-{
-  "extends": ["../existing/config.json", "../custom/config.json"]
-}

@@ -9,7 +9,7 @@ Install the plugin and its dependencies from this checkout with `npm install --s
 | Preset | Rules |
 | --- | --- |
 | [`custom`](./rules/README.md) | Enables SlopGuard's default rules as errors. Enable opt-in rules individually. |
-| [`existing`](./docs/existing-rules.md) | For selected built-in and third-party lint rules. |
+| [`existing`](./configs/existing/existing-rules.md) | For selected built-in and third-party lint rules. |
 | `combined` | Applies `existing` and `custom`. |
 
 The `/eslint` and `/oxlint` imports are aliases for their respective `custom` presets.
@@ -24,7 +24,7 @@ Choose the example that matches your project's config file.
 
 ```json
 {
-  "extends": ["./node_modules/eslint-plugin-slopguard/configs/oxlint/combined/config.json"]
+  "extends": ["./node_modules/eslint-plugin-slopguard/configs/combined/oxlint/config.json"]
 }
 ```
 

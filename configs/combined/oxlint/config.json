@@ -1,0 +1,3 @@
+{
+  "extends": ["../../existing/oxlint/config.json", "../../custom/oxlint/config.json"]
+}

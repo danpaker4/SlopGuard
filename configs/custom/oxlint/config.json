@@ -1,0 +1,6 @@
+{
+  "extends": ["../rules.json"],
+  "jsPlugins": [
+    { "name": "slopguard", "specifier": "eslint-plugin-slopguard" }
+  ]
+}

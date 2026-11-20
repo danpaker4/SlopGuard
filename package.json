@@ -6,16 +6,16 @@
   "type": "module",
   "exports": {
     ".": "./index.js",
-    "./eslint": "./configs/eslint/custom/index.js",
-    "./eslint/custom": "./configs/eslint/custom/index.js",
-    "./eslint/existing": "./configs/eslint/existing/index.js",
-    "./eslint/combined": "./configs/eslint/combined/index.js",
-    "./oxlint": "./configs/oxlint/custom/index.js",
-    "./oxlint/custom": "./configs/oxlint/custom/index.js",
-    "./oxlint/existing": "./configs/oxlint/existing/index.js",
-    "./oxlint/combined": "./configs/oxlint/combined/index.js"
+    "./eslint": "./configs/custom/eslint/index.js",
+    "./eslint/custom": "./configs/custom/eslint/index.js",
+    "./eslint/existing": "./configs/existing/eslint/index.js",
+    "./eslint/combined": "./configs/combined/eslint/index.js",
+    "./oxlint": "./configs/custom/oxlint/index.js",
+    "./oxlint/custom": "./configs/custom/oxlint/index.js",
+    "./oxlint/existing": "./configs/existing/oxlint/index.js",
+    "./oxlint/combined": "./configs/combined/oxlint/index.js"
   },
-  "files": ["index.js", "configs/", "docs/existing-rules.md", "rules/", "utils/"],
+  "files": ["index.js", "configs/", "rules/", "utils/"],
   "dependencies": {
     "@stylistic/eslint-plugin": "^6.0.1"
   }

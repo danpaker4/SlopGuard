@@ -1,7 +1,4 @@
 {
-  "jsPlugins": [
-    { "name": "slopguard", "specifier": "eslint-plugin-slopguard" }
-  ],
   "rules": {
     "slopguard/blank-line-before-return": "error",
     "slopguard/blank-lines-around-if": "error",

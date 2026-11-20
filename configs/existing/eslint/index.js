@@ -1,5 +1,5 @@
 import stylistic from '@stylistic/eslint-plugin';
-import preset from '../../oxlint/existing/config.json' with { type: 'json' };
+import preset from '../rules.json' with { type: 'json' };
 
 export default [
   {

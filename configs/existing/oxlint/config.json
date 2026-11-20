@@ -1,8 +1,6 @@
 {
+  "extends": ["../rules.json"],
   "jsPlugins": [
     { "name": "@stylistic", "specifier": "@stylistic/eslint-plugin" }
-  ],
-  "rules": {
-    "@stylistic/semi": ["error", "always"]
-  }
+  ]
 }

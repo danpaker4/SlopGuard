@@ -1,5 +1,5 @@
 import slopguard from '../../../index.js';
-import preset from '../../oxlint/custom/config.json' with { type: 'json' };
+import preset from '../rules.json' with { type: 'json' };
 
 export default [
   {
