@@ -4,9 +4,15 @@ Custom lint rules for ESLint and Oxlint.
 
 Install the plugin from this checkout with `npm install --save-dev <path-to-slopguard>`.
 
-## Default preset
+## Presets
 
-The default preset enables rules as errors. Enable opt-in rules individually.
+| Preset | Rules |
+| --- | --- |
+| `custom` | Enables Slopguard's default rules as errors. Enable opt-in rules individually. |
+| `existing` | Reserved for selected ESLint or Oxlint rules. Currently empty. |
+| `combined` | Applies `existing` and `custom`. |
+
+The `/eslint` and `/oxlint` imports are aliases for their respective `custom` presets.
 
 ### Oxlint
 
@@ -16,27 +22,33 @@ Choose the example that matches your project's config file.
 
 ```json
 {
-  "extends": ["./node_modules/eslint-plugin-slopguard/configs/oxlint.json"]
+  "extends": ["./node_modules/eslint-plugin-slopguard/configs/oxlint/combined/config.json"]
 }
 ```
+
+Replace `combined` in the path with `custom` or `existing` to select another preset.
 
 #### `oxlint.config.ts`
 
 ```ts
-import slopguard from 'eslint-plugin-slopguard/oxlint';
+import slopguard from 'eslint-plugin-slopguard/oxlint/combined';
 
 export default { extends: [slopguard] };
 ```
+
+Replace `combined` with `custom` or `existing` to select another preset.
 
 ### ESLint
 
 Add the preset to `eslint.config.mjs`.
 
 ```js
-import slopguard from 'eslint-plugin-slopguard/eslint';
+import slopguard from 'eslint-plugin-slopguard/eslint/combined';
 
 export default [...slopguard];
 ```
+
+Replace `combined` with `custom` or `existing` to select another preset.
 
 ## Individual rules
 

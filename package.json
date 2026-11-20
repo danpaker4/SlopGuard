@@ -6,8 +6,14 @@
   "type": "module",
   "exports": {
     ".": "./index.js",
-    "./eslint": "./configs/eslint.js",
-    "./oxlint": "./configs/oxlint.js"
+    "./eslint": "./configs/eslint/custom/index.js",
+    "./eslint/custom": "./configs/eslint/custom/index.js",
+    "./eslint/existing": "./configs/eslint/existing/index.js",
+    "./eslint/combined": "./configs/eslint/combined/index.js",
+    "./oxlint": "./configs/oxlint/custom/index.js",
+    "./oxlint/custom": "./configs/oxlint/custom/index.js",
+    "./oxlint/existing": "./configs/oxlint/existing/index.js",
+    "./oxlint/combined": "./configs/oxlint/combined/index.js"
   },
   "files": ["index.js", "configs/", "rules/", "utils/"]
 }
