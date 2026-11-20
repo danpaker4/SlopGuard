@@ -20,6 +20,7 @@ These rules are enabled by the `existing` and `combined` presets for ESLint and 
 | `import-x/no-self-import` | `"error"` | Flags modules that import themselves. |
 | `max-lines` | `"error"` | Limits a file to 300 lines, excluding blank lines and comments. |
 | `no-console` | `"error"` | Allows `console.warn`, `console.error`, and `console.info` and flags other console calls. |
+| `no-magic-numbers` | `"error"` | Requires named constants for numbers such as timeouts and limits. Allows `-1`, `0`, `1`, array indexes, and numbers in TypeScript enums, literal types, type indexes, and readonly fields. |
 | `promise/always-return` | `"error"` | Requires `.then()` callbacks to return a value or throw. |
 | `promise/catch-or-return` | `"error"` | Requires a promise chain to be returned or have a rejection handler. |
 | `promise/no-return-wrap` | `"error"` | Flags unnecessary `Promise.resolve()` or `Promise.reject()` wrappers in promise callbacks. |
@@ -27,7 +28,7 @@ These rules are enabled by the `existing` and `combined` presets for ESLint and 
 | `sonarjs/todo-tag` | `"error"` | Flags `TODO` comments. |
 | `unused-imports/no-unused-imports` | `"error"` | Flags unused imports. |
 
-Oxlint uses its built-in checks where available. It reports unused variables as `eslint/no-unused-vars`, cycles and self-imports under `import`, and member ordering as `ts-eslint/member-ordering`.
+ESLint reports magic numbers as `@typescript-eslint/no-magic-numbers`. Oxlint uses its built-in `no-magic-numbers` rule with the same options. Oxlint also reports unused variables as `eslint/no-unused-vars`, cycles and self-imports under `import`, and member ordering as `ts-eslint/member-ordering`.
 
 ## Type-aware linting
 

@@ -8,6 +8,7 @@ import unusedImports from 'eslint-plugin-unused-imports';
 import preset from '../rules.json' with { type: 'json' };
 
 const importExtensions = ['.js', '.mjs', '.cjs', '.jsx', '.ts', '.tsx', '.mts', '.cts'];
+const { 'no-magic-numbers': magicNumbers, ...sharedRules } = preset.rules;
 
 export default [
   {
@@ -25,8 +26,10 @@ export default [
       'import-x/resolver': { node: { extensions: importExtensions } },
     },
     rules: {
-      ...preset.rules,
+      ...sharedRules,
+      'no-magic-numbers': 'off',
       'no-unused-vars': 'off',
+      '@typescript-eslint/no-magic-numbers': magicNumbers,
       '@typescript-eslint/no-unused-vars': ['error', {
         argsIgnorePattern: '^_',
         varsIgnorePattern: '^_',
