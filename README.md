@@ -1,4 +1,4 @@
-# Slopguard
+# SlopGuard
 
 Custom lint rules for ESLint and Oxlint.
 
@@ -8,7 +8,7 @@ Install the plugin and its dependencies from this checkout with `npm install --s
 
 | Preset | Rules |
 | --- | --- |
-| [`custom`](./rules/README.md) | Enables Slopguard's default rules as errors. Enable opt-in rules individually. |
+| [`custom`](./rules/README.md) | Enables SlopGuard's default rules as errors. Enable opt-in rules individually. |
 | [`existing`](./docs/existing-rules.md) | For selected built-in and third-party lint rules. |
 | `combined` | Applies `existing` and `custom`. |
 
@@ -52,9 +52,11 @@ export default [...slopguard];
 
 Replace `combined` with `custom` or `existing` to select another preset.
 
+<br>
+
 ## Individual rules
 
-Register Slopguard as a plugin and list the rules you want.
+Register SlopGuard as a plugin and list the rules you want.
 
 ### Oxlint
 
