@@ -12,5 +12,6 @@
 - [`slopguard/no-redundant-typeof`](./no-redundant-typeof/README.md) reports redundant `typeof` checks. Opt-in.
 - [`slopguard/no-var`](./no-var/README.md) reports `var` declarations.
 - [`slopguard/prefer-is-nil`](./prefer-is-nil/README.md) requires `isNil` for null and undefined checks.
+- [`slopguard/schemas-in-schemas-files`](./schemas-in-schemas-files/README.md) requires file-level Zod schemas to be declared in files with a `.schemas` segment in the name.
 - [`slopguard/single-line-imports`](./single-line-imports/README.md) requires one single-line import declaration per module specifier.
 - [`slopguard/types-in-types-files`](./types-in-types-files/README.md) requires type aliases and interfaces to be declared in files with a `.types` segment in the name.

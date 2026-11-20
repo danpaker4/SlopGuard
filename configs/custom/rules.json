@@ -11,6 +11,7 @@
     "slopguard/no-let": "error",
     "slopguard/no-var": "error",
     "slopguard/prefer-is-nil": "error",
+    "slopguard/schemas-in-schemas-files": "error",
     "slopguard/single-line-imports": "error",
     "slopguard/types-in-types-files": "error"
   }

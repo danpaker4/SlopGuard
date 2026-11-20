@@ -11,6 +11,7 @@ import noLet from './rules/no-let/index.js';
 import noRedundantTypeof from './rules/no-redundant-typeof/index.js';
 import noVar from './rules/no-var/index.js';
 import preferIsNil from './rules/prefer-is-nil/index.js';
+import schemasInSchemasFiles from './rules/schemas-in-schemas-files/index.js';
 import singleLineImports from './rules/single-line-imports/index.js';
 import typesInTypesFiles from './rules/types-in-types-files/index.js';
 
@@ -33,6 +34,7 @@ export default {
     'no-redundant-typeof': noRedundantTypeof,
     'no-var': noVar,
     'prefer-is-nil': preferIsNil,
+    'schemas-in-schemas-files': schemasInSchemasFiles,
     'single-line-imports': singleLineImports,
     'types-in-types-files': typesInTypesFiles,
   },

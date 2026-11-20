@@ -1,19 +1,9 @@
 import { basename } from 'node:path';
-
-const typeScriptWrappers = new Set([
-  'TSAsExpression',
-  'TSInstantiationExpression',
-  'TSNonNullExpression',
-  'TSSatisfiesExpression',
-  'TSTypeAssertion',
-]);
+import { getFileLevelConst, unwrapTypeScriptExpression } from '../../utils/declarations.js';
+import { isZodSchema } from '../../utils/zod-schema.js';
 
 function isFunctionInitializer(initializer) {
-  let expression = initializer;
-  while (typeScriptWrappers.has(expression?.type)) {
-    expression = expression.expression;
-  }
-
+  const expression = unwrapTypeScriptExpression(initializer);
   return expression?.type === 'ArrowFunctionExpression' || expression?.type === 'FunctionExpression';
 }
 
@@ -33,17 +23,14 @@ export default {
 
     return {
       VariableDeclaration(node) {
-        if (node.kind !== 'const') {
-          return;
-        }
-
-        const declaration = node.parent.type === 'ExportNamedDeclaration' ? node.parent : node;
-        if (declaration.parent.type !== 'Program') {
+        const declaration = getFileLevelConst(node);
+        if (!declaration) {
           return;
         }
 
         const hasConstant = node.declarations.some(declarator => (
-          declarator.id.type !== 'Identifier' || !isFunctionInitializer(declarator.init)
+          declarator.id.type !== 'Identifier' ||
+          (!isFunctionInitializer(declarator.init) && !isZodSchema(declarator.init, context.sourceCode))
         ));
         if (hasConstant) {
           context.report({ node: declaration, messageId: 'wrongFilename' });

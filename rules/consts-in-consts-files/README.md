@@ -1,6 +1,6 @@
 # `slopguard/consts-in-consts-files`
 
-Requires file-level `const` declarations, including exported constants, to be in files with a `.consts` segment in the filename, such as `retry.consts.ts` or `retry.consts.js`. Arrow functions and function expressions assigned to a `const` can appear in any file, as can local `const` declarations inside functions and blocks.
+Requires file-level `const` declarations, including exported constants, to be in files with a `.consts` segment in the filename, such as `retry.consts.ts` or `retry.consts.js`. Arrow functions and function expressions assigned to a `const` can appear in any file, as can local `const` declarations inside functions and blocks. Use `.schemas` files for [Zod schemas](../schemas-in-schemas-files/README.md).
 
 ## Allowed
 
