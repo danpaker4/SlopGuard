@@ -2,17 +2,19 @@
 
 Custom lint rules for ESLint and Oxlint.
 
-Install the plugin from this checkout with `npm install --save-dev <path-to-slopguard>`.
+Install the plugin and its dependencies from this checkout with `npm install --save-dev --install-links <path-to-slopguard>`.
 
 ## Presets
 
 | Preset | Rules |
 | --- | --- |
-| `custom` | Enables Slopguard's default rules as errors. Enable opt-in rules individually. |
-| `existing` | Reserved for selected ESLint or Oxlint rules. Currently empty. |
+| [`custom`](./rules/README.md) | Enables Slopguard's default rules as errors. Enable opt-in rules individually. |
+| [`existing`](./docs/existing-rules.md) | For selected built-in and third-party lint rules. |
 | `combined` | Applies `existing` and `custom`. |
 
 The `/eslint` and `/oxlint` imports are aliases for their respective `custom` presets.
+
+Run ESLint or Oxlint with `--fix` to automatically fix supported lint issues.
 
 ### Oxlint
 
@@ -98,19 +100,3 @@ export default [
   },
 ];
 ```
-
-## Rules
-
-- [`slopguard/blank-line-before-return`](./rules/blank-line-before-return/README.md) requires a blank line before a `return` that follows another statement.
-- [`slopguard/blank-lines-around-if`](./rules/blank-lines-around-if/README.md) requires blank lines between `if` statements and adjacent statements.
-- [`slopguard/blank-lines-between-declarations`](./rules/blank-lines-between-declarations/README.md) requires a blank line between adjacent function declarations, type aliases, interfaces, and file- or block-scoped `const` declarations outside functions.
-- [`slopguard/named-types-in-functions`](./rules/named-types-in-functions/README.md) requires named types for inline type combinations in functions.
-- [`slopguard/no-any`](./rules/no-any/README.md) reports explicit TypeScript `any` types.
-- [`slopguard/no-chained-assertions`](./rules/no-chained-assertions/README.md) reports consecutive TypeScript type assertions.
-- [`slopguard/no-comments`](./rules/no-comments/README.md) reports line and block comments.
-- [`slopguard/no-let`](./rules/no-let/README.md) reports `let` declarations.
-- [`slopguard/no-redundant-typeof`](./rules/no-redundant-typeof/README.md) reports redundant `typeof` checks. Opt-in.
-- [`slopguard/no-var`](./rules/no-var/README.md) reports `var` declarations.
-- [`slopguard/prefer-is-nil`](./rules/prefer-is-nil/README.md) requires `isNil` for null and undefined checks.
-- [`slopguard/single-line-imports`](./rules/single-line-imports/README.md) requires one single-line import declaration per module specifier.
-- [`slopguard/types-in-types-files`](./rules/types-in-types-files/README.md) requires type aliases and interfaces to be declared in files with a `.types` segment in the name.

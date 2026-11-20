@@ -15,5 +15,8 @@
     "./oxlint/existing": "./configs/oxlint/existing/index.js",
     "./oxlint/combined": "./configs/oxlint/combined/index.js"
   },
-  "files": ["index.js", "configs/", "rules/", "utils/"]
+  "files": ["index.js", "configs/", "docs/existing-rules.md", "rules/", "utils/"],
+  "dependencies": {
+    "@stylistic/eslint-plugin": "^6.0.1"
+  }
 }
