@@ -2,6 +2,7 @@
   "name": "eslint-plugin-slopguard",
   "version": "0.1.0",
   "description": "Custom lint rules for ESLint and Oxlint",
+  "license": "MIT",
   "type": "module",
   "exports": {
     ".": "./index.js",
