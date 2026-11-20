@@ -1,0 +1,18 @@
+{
+  "jsPlugins": [
+    { "name": "slopguard", "specifier": "eslint-plugin-slopguard" }
+  ],
+  "rules": {
+    "slopguard/blank-line-before-return": "error",
+    "slopguard/blank-lines-around-if": "error",
+    "slopguard/named-types-in-functions": "error",
+    "slopguard/no-any": "error",
+    "slopguard/no-chained-assertions": "error",
+    "slopguard/no-comments": "error",
+    "slopguard/no-let": "error",
+    "slopguard/no-var": "error",
+    "slopguard/prefer-is-nil": "error",
+    "slopguard/single-line-imports": "error",
+    "slopguard/types-in-types-files": "error"
+  }
+}

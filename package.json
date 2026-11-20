@@ -1,0 +1,12 @@
+{
+  "name": "eslint-plugin-slopguard",
+  "version": "0.1.0",
+  "description": "Custom lint rules for ESLint and Oxlint",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./eslint": "./configs/eslint.js",
+    "./oxlint": "./configs/oxlint.js"
+  },
+  "files": ["index.js", "configs/", "rules/", "utils/"]
+}

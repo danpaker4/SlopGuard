@@ -1,0 +1,33 @@
+import packageInfo from './package.json' with { type: 'json' };
+import blankLineBeforeReturn from './rules/blank-line-before-return/index.js';
+import blankLinesAroundIf from './rules/blank-lines-around-if/index.js';
+import namedTypesInFunctions from './rules/named-types-in-functions/index.js';
+import noAny from './rules/no-any/index.js';
+import noChainedAssertions from './rules/no-chained-assertions/index.js';
+import noComments from './rules/no-comments/index.js';
+import noLet from './rules/no-let/index.js';
+import noVar from './rules/no-var/index.js';
+import preferIsNil from './rules/prefer-is-nil/index.js';
+import singleLineImports from './rules/single-line-imports/index.js';
+import typesInTypesFiles from './rules/types-in-types-files/index.js';
+
+export default {
+  meta: {
+    name: packageInfo.name,
+    version: packageInfo.version,
+    namespace: 'slopguard',
+  },
+  rules: {
+    'blank-line-before-return': blankLineBeforeReturn,
+    'blank-lines-around-if': blankLinesAroundIf,
+    'named-types-in-functions': namedTypesInFunctions,
+    'no-any': noAny,
+    'no-chained-assertions': noChainedAssertions,
+    'no-comments': noComments,
+    'no-let': noLet,
+    'no-var': noVar,
+    'prefer-is-nil': preferIsNil,
+    'single-line-imports': singleLineImports,
+    'types-in-types-files': typesInTypesFiles,
+  },
+};
