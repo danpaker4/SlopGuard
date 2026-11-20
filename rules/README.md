@@ -3,6 +3,7 @@
 - [`slopguard/blank-line-before-return`](./blank-line-before-return/README.md) requires a blank line before a `return` that follows another statement.
 - [`slopguard/blank-lines-around-if`](./blank-lines-around-if/README.md) requires blank lines between `if` statements and adjacent statements.
 - [`slopguard/blank-lines-between-declarations`](./blank-lines-between-declarations/README.md) requires a blank line between adjacent function declarations, type aliases, interfaces, and file- or block-scoped `const` declarations outside functions.
+- [`slopguard/consts-in-consts-files`](./consts-in-consts-files/README.md) requires file-level `const` declarations to be in files with a `.consts` segment in the name. Arrow functions and function expressions can be declared in any file.
 - [`slopguard/named-types-in-functions`](./named-types-in-functions/README.md) requires named types for inline type combinations in functions.
 - [`slopguard/no-any`](./no-any/README.md) reports explicit TypeScript `any` types.
 - [`slopguard/no-chained-assertions`](./no-chained-assertions/README.md) reports consecutive TypeScript type assertions.

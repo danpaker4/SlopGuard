@@ -2,6 +2,7 @@ import packageInfo from './package.json' with { type: 'json' };
 import blankLineBeforeReturn from './rules/blank-line-before-return/index.js';
 import blankLinesAroundIf from './rules/blank-lines-around-if/index.js';
 import blankLinesBetweenDeclarations from './rules/blank-lines-between-declarations/index.js';
+import constsInConstsFiles from './rules/consts-in-consts-files/index.js';
 import namedTypesInFunctions from './rules/named-types-in-functions/index.js';
 import noAny from './rules/no-any/index.js';
 import noChainedAssertions from './rules/no-chained-assertions/index.js';
@@ -23,6 +24,7 @@ export default {
     'blank-line-before-return': blankLineBeforeReturn,
     'blank-lines-around-if': blankLinesAroundIf,
     'blank-lines-between-declarations': blankLinesBetweenDeclarations,
+    'consts-in-consts-files': constsInConstsFiles,
     'named-types-in-functions': namedTypesInFunctions,
     'no-any': noAny,
     'no-chained-assertions': noChainedAssertions,
