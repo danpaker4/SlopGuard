@@ -5,6 +5,7 @@
   "rules": {
     "slopguard/blank-line-before-return": "error",
     "slopguard/blank-lines-around-if": "error",
+    "slopguard/blank-lines-between-declarations": "error",
     "slopguard/named-types-in-functions": "error",
     "slopguard/no-any": "error",
     "slopguard/no-chained-assertions": "error",

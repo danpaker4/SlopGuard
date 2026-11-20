@@ -1,11 +1,13 @@
 import packageInfo from './package.json' with { type: 'json' };
 import blankLineBeforeReturn from './rules/blank-line-before-return/index.js';
 import blankLinesAroundIf from './rules/blank-lines-around-if/index.js';
+import blankLinesBetweenDeclarations from './rules/blank-lines-between-declarations/index.js';
 import namedTypesInFunctions from './rules/named-types-in-functions/index.js';
 import noAny from './rules/no-any/index.js';
 import noChainedAssertions from './rules/no-chained-assertions/index.js';
 import noComments from './rules/no-comments/index.js';
 import noLet from './rules/no-let/index.js';
+import noRedundantTypeof from './rules/no-redundant-typeof/index.js';
 import noVar from './rules/no-var/index.js';
 import preferIsNil from './rules/prefer-is-nil/index.js';
 import singleLineImports from './rules/single-line-imports/index.js';
@@ -20,11 +22,13 @@ export default {
   rules: {
     'blank-line-before-return': blankLineBeforeReturn,
     'blank-lines-around-if': blankLinesAroundIf,
+    'blank-lines-between-declarations': blankLinesBetweenDeclarations,
     'named-types-in-functions': namedTypesInFunctions,
     'no-any': noAny,
     'no-chained-assertions': noChainedAssertions,
     'no-comments': noComments,
     'no-let': noLet,
+    'no-redundant-typeof': noRedundantTypeof,
     'no-var': noVar,
     'prefer-is-nil': preferIsNil,
     'single-line-imports': singleLineImports,
