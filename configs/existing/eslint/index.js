@@ -7,7 +7,7 @@ import sonarjs from 'eslint-plugin-sonarjs';
 import unusedImports from 'eslint-plugin-unused-imports';
 import preset from '../rules.json' with { type: 'json' };
 
-const importExtensions = ['.js', '.mjs', '.cjs', '.jsx', '.ts', '.tsx', '.mts', '.cts'];
+const importResolver = preset.settings['import-x/resolver'];
 const { 'no-magic-numbers': magicNumbers, ...sharedRules } = preset.rules;
 
 export default [
@@ -22,11 +22,12 @@ export default [
       'unused-imports': unusedImports,
     },
     settings: {
-      'import-x/extensions': importExtensions,
-      'import-x/resolver': { node: { extensions: importExtensions } },
+      'import-x/extensions': importResolver.node.extensions,
+      'import-x/resolver': importResolver,
     },
     rules: {
       ...sharedRules,
+      'import-x/no-relative-packages': 'error',
       'no-magic-numbers': 'off',
       'no-unused-vars': 'off',
       '@typescript-eslint/no-magic-numbers': magicNumbers,

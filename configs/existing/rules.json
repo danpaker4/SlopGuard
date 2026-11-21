@@ -1,4 +1,9 @@
 {
+  "settings": {
+    "import-x/resolver": {
+      "node": { "extensions": [".js", ".mjs", ".cjs", ".jsx", ".ts", ".tsx", ".mts", ".cts"] }
+    }
+  },
   "rules": {
     "@stylistic/no-multiple-empty-lines": ["error", { "max": 1, "maxEOF": 0 }],
     "@stylistic/no-trailing-spaces": "error",

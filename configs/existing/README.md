@@ -17,6 +17,7 @@ These rules are enabled by the `existing` and `combined` presets for ESLint and 
 | `@typescript-eslint/no-unused-vars` | `"error"` | Flags unused variables, arguments, and caught errors unless their names start with `_`. |
 | `eqeqeq` | `"error"` | Requires `===` and `!==` for comparisons. |
 | `import-x/no-cycle` | `"error"` | Flags circular dependencies between modules. |
+| `import-x/no-relative-packages` | `"error"` | Flags relative imports that cross package boundaries. |
 | `import-x/no-self-import` | `"error"` | Flags modules that import themselves. |
 | `max-lines` | `"error"` | Limits a file to 300 lines, excluding blank lines and comments. |
 | `max-lines-per-function` | `"error"` | Limits a function to 40 lines, excluding blank lines and comment-only lines. |
@@ -30,6 +31,8 @@ These rules are enabled by the `existing` and `combined` presets for ESLint and 
 | `unused-imports/no-unused-imports` | `"error"` | Flags unused imports. |
 
 ESLint reports magic numbers as `@typescript-eslint/no-magic-numbers`. Oxlint uses its built-in `no-magic-numbers` rule with the same options. Oxlint also reports unused variables as `eslint/no-unused-vars`, cycles and self-imports under `import`, and member ordering as `ts-eslint/member-ordering`.
+
+Oxlint loads `no-relative-packages` from `eslint-plugin-import-x` under the alias `import-x-js/no-relative-packages`.
 
 ## Type-aware linting
 

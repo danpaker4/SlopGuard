@@ -3,11 +3,13 @@
   "plugins": ["eslint", "unicorn", "typescript", "oxc", "import", "promise"],
   "jsPlugins": [
     { "name": "@stylistic", "specifier": "@stylistic/eslint-plugin" },
+    { "name": "import-x-js", "specifier": "./import-x.js" },
     { "name": "sonarjs", "specifier": "eslint-plugin-sonarjs" },
     { "name": "ts-eslint", "specifier": "@typescript-eslint/eslint-plugin" },
     { "name": "unused-imports", "specifier": "eslint-plugin-unused-imports" }
   ],
   "rules": {
+    "import-x-js/no-relative-packages": "error",
     "import/default": "off",
     "import/namespace": "off",
     "no-unused-vars": ["error", {
