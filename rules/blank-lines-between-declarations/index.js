@@ -1,4 +1,4 @@
-import { hasBlankLineBefore } from '../../utils/statement-padding.js';
+import { reportMissingBlankLineBefore } from '../../utils/statement-padding.js';
 
 const functionTypes = new Set([
   'ArrowFunctionExpression',
@@ -36,22 +36,18 @@ function requiresPadding(statement) {
 export default {
   meta: {
     type: 'layout',
+    fixable: 'whitespace',
     schema: [],
     messages: {
       missingBlankLine: 'Add a blank line between these declarations.',
     },
   },
   create(context) {
-    const { sourceCode } = context;
-
     function checkStatements(statements) {
       for (const [index, statement] of statements.entries()) {
         const previous = statements[index - 1];
-        if (
-          previous && requiresPadding(previous) && requiresPadding(statement) &&
-          !hasBlankLineBefore(statement, sourceCode)
-        ) {
-          context.report({ node: statement, messageId: 'missingBlankLine' });
+        if (previous && requiresPadding(previous) && requiresPadding(statement)) {
+          reportMissingBlankLineBefore(context, statement, 'missingBlankLine');
         }
       }
     }

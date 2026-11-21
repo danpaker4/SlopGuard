@@ -32,6 +32,10 @@ function run(ready) {
 }
 ```
 
+## Autofix
+
+Run ESLint or Oxlint with `--fix` to insert missing blank lines. The fix preserves comments, indentation, and line endings. Compact statements and gaps with line-specific directives may need manual editing.
+
 ## Disable the rule
 
 To allow an `if` without blank lines, place the comment immediately above the line with the `if` statement. The comment applies only to the following line.

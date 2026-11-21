@@ -27,6 +27,10 @@ export function area(dimensions: Dimensions) {
 }
 ```
 
+## Autofix
+
+Run ESLint or Oxlint with `--fix` to insert missing blank lines. The fix preserves comments, indentation, and line endings. Compact statements and gaps with line-specific directives may need manual editing.
+
 ## Disable the rule
 
 To allow adjacent declarations without a blank line, place the comment immediately above the second declaration. The comment applies only to the following line.

@@ -1,4 +1,4 @@
-import { hasBlankLineBefore } from '../../utils/statement-padding.js';
+import { reportMissingBlankLineBefore } from '../../utils/statement-padding.js';
 
 function followsAnotherStatement(node) {
   const { parent } = node;
@@ -12,6 +12,7 @@ function followsAnotherStatement(node) {
 export default {
   meta: {
     type: 'layout',
+    fixable: 'whitespace',
     schema: [],
     messages: {
       missingBlankLine: 'Add a blank line before this return statement.',
@@ -19,12 +20,10 @@ export default {
   },
 
   create(context) {
-    const { sourceCode } = context;
-
     return {
       ReturnStatement(node) {
-        if (followsAnotherStatement(node) && !hasBlankLineBefore(node, sourceCode)) {
-          context.report({ node, messageId: 'missingBlankLine' });
+        if (followsAnotherStatement(node)) {
+          reportMissingBlankLineBefore(context, node, 'missingBlankLine');
         }
       },
     };

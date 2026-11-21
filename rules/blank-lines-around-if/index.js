@@ -1,8 +1,9 @@
-import { hasBlankLineBefore } from '../../utils/statement-padding.js';
+import { reportMissingBlankLineBefore } from '../../utils/statement-padding.js';
 
 export default {
   meta: {
     type: 'layout',
+    fixable: 'whitespace',
     schema: [],
     messages: {
       missingBefore: 'Add a blank line before this if statement.',
@@ -11,14 +12,6 @@ export default {
   },
 
   create(context) {
-    const { sourceCode } = context;
-
-    function checkPadding(statementAfterGap, ifStatement, messageId) {
-      if (!hasBlankLineBefore(statementAfterGap, sourceCode)) {
-        context.report({ node: ifStatement, messageId });
-      }
-    }
-
     function checkStatements(statements) {
       for (const [index, statement] of statements.entries()) {
         const previous = statements[index - 1];
@@ -27,9 +20,9 @@ export default {
         }
 
         if (statement.type === 'IfStatement') {
-          checkPadding(statement, statement, 'missingBefore');
+          reportMissingBlankLineBefore(context, statement, 'missingBefore');
         } else if (previous.type === 'IfStatement') {
-          checkPadding(statement, previous, 'missingAfter');
+          reportMissingBlankLineBefore(context, statement, 'missingAfter', previous);
         }
       }
     }

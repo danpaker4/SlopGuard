@@ -21,6 +21,10 @@ import {
 } from './format';
 ```
 
+## Autofix
+
+Run ESLint or Oxlint with `--fix` to collapse line breaks between tokens in a multiline import. The fix preserves string literals and leaves imports with internal comments or multiline string literals for manual editing. Duplicate imports are reported for manual consolidation.
+
 ## Disable the rule
 
 To allow an exception, place the comment immediately above the line where the reported import starts. The comment applies only to the following line.
