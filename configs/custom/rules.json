@@ -2,6 +2,7 @@
   "rules": {
     "slopguard/blank-line-before-return": "error",
     "slopguard/blank-lines-around-if": "error",
+    "slopguard/blank-lines-between-control-flow-groups": "error",
     "slopguard/blank-lines-between-declarations": "error",
     "slopguard/consts-in-consts-files": "error",
     "slopguard/named-types-in-functions": "error",
@@ -9,6 +10,10 @@
     "slopguard/no-chained-assertions": "error",
     "slopguard/no-comments": "error",
     "slopguard/no-let": "error",
+    "slopguard/no-meaningless-unknown-aliases": "error",
+    "slopguard/no-object-parameters": "error",
+    "slopguard/no-typeof-outside-guards": "error",
+    "slopguard/no-unsafe-dictionary-values": "error",
     "slopguard/no-var": "error",
     "slopguard/prefer-is-nil": "error",
     "slopguard/schemas-in-schemas-files": "error",

@@ -1,4 +1,5 @@
-const equalityOperators = new Set(['==', '===', '!=', '!==']);
+import { getOtherEqualityOperand } from '../../utils/comparisons.js';
+
 const typeofResults = new Set(['bigint', 'boolean', 'function', 'number', 'object', 'string', 'symbol', 'undefined']);
 
 function getLiteralTypeofResult(node) {
@@ -20,13 +21,8 @@ function getLiteralTypeofResult(node) {
 }
 
 function getComparisonTarget(node) {
-  const { parent } = node;
-  if (parent.type !== 'BinaryExpression' || !equalityOperators.has(parent.operator)) {
-    return undefined;
-  }
-
-  const other = parent.left === node ? parent.right : parent.left;
-  return other.type === 'Literal' && typeofResults.has(other.value) ? other.value : undefined;
+  const other = getOtherEqualityOperand(node);
+  return other?.type === 'Literal' && typeofResults.has(other.value) ? other.value : undefined;
 }
 
 function hasKnownBinding(node, target, sourceCode) {

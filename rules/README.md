@@ -2,6 +2,7 @@
 
 - [`slopguard/blank-line-before-return`](./blank-line-before-return/README.md) requires a blank line before a `return` that follows another statement.
 - [`slopguard/blank-lines-around-if`](./blank-lines-around-if/README.md) requires blank lines between `if` statements and adjacent statements.
+- [`slopguard/blank-lines-between-control-flow-groups`](./blank-lines-between-control-flow-groups/README.md) requires blank lines between variable declarations and standalone expressions, and around loops, `switch`, and `try` statements.
 - [`slopguard/blank-lines-between-declarations`](./blank-lines-between-declarations/README.md) requires a blank line between adjacent function declarations, type aliases, interfaces, and file- or block-scoped `const` declarations outside functions.
 - [`slopguard/consts-in-consts-files`](./consts-in-consts-files/README.md) requires file-level `const` declarations to be in files with a `.consts` segment in the name. Arrow functions and function expressions can be declared in any file.
 - [`slopguard/named-types-in-functions`](./named-types-in-functions/README.md) requires named types for inline type combinations in functions.
@@ -9,7 +10,11 @@
 - [`slopguard/no-chained-assertions`](./no-chained-assertions/README.md) reports consecutive TypeScript type assertions.
 - [`slopguard/no-comments`](./no-comments/README.md) reports line and block comments.
 - [`slopguard/no-let`](./no-let/README.md) reports `let` declarations.
+- [`slopguard/no-meaningless-unknown-aliases`](./no-meaningless-unknown-aliases/README.md) reports type aliases whose right-hand side is `unknown`.
+- [`slopguard/no-object-parameters`](./no-object-parameters/README.md) reports `object` as a function parameter type.
 - [`slopguard/no-redundant-typeof`](./no-redundant-typeof/README.md) reports redundant `typeof` checks. Opt-in.
+- [`slopguard/no-typeof-outside-guards`](./no-typeof-outside-guards/README.md) requires runtime `typeof` checks to be in named type guards, except for existence checks.
+- [`slopguard/no-unsafe-dictionary-values`](./no-unsafe-dictionary-values/README.md) reports `any`, `object`, and `{}` as dictionary value types.
 - [`slopguard/no-var`](./no-var/README.md) reports `var` declarations.
 - [`slopguard/prefer-is-nil`](./prefer-is-nil/README.md) requires `isNil` for null and undefined checks.
 - [`slopguard/schemas-in-schemas-files`](./schemas-in-schemas-files/README.md) requires file-level Zod schemas to be declared in files with a `.schemas` segment in the name.
