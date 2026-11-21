@@ -1,6 +1,40 @@
 const lineBreak = /\r\n|[\n\r\u2028\u2029]/u;
 const nextLineDirective = /\b(?:eslint|oxlint)-disable-next-line\b|@ts-(?:ignore|expect-error)\b/u;
 const sameLineDirective = /\b(?:eslint|oxlint)-disable-line\b/u;
+const coverageIgnoreDirective = /\/\* node:coverage ignore next (?:(\d+) )?\*\//gu;
+const coverageIgnoreRanges = new WeakMap();
+
+function isInsideCoverageIgnoreRange(sourceCode, position) {
+  const { ast, text } = sourceCode;
+  let ranges = coverageIgnoreRanges.get(ast);
+
+  if (!ranges) {
+    ranges = [];
+
+    for (const match of text.matchAll(coverageIgnoreDirective)) {
+      const count = Number(match[1] ?? 1);
+
+      if (count === 0) {
+        continue;
+      }
+
+      const start = text.lastIndexOf('\n', match.index) + 1;
+      let lineEnd = text.indexOf('\n', match.index);
+
+      for (let ignored = 0; ignored < count && lineEnd !== -1; ignored++) {
+        lineEnd = text.indexOf('\n', lineEnd + 1);
+      }
+
+      const end = lineEnd === -1 ? text.length : lineEnd - Number(text[lineEnd - 1] === '\r');
+
+      ranges.push({ start, end });
+    }
+
+    coverageIgnoreRanges.set(ast, ranges);
+  }
+
+  return ranges.some(({ start, end }) => start <= position && position < end);
+}
 
 function hasDirectiveOnLine(sourceCode, lineIndex, directive) {
   const line = sourceCode.lines[lineIndex];
@@ -31,6 +65,11 @@ function insertBlankLine(fixer, sourceCode, tokens, statement) {
     }
 
     const position = start + existingBreak.index;
+
+    if (existingBreak[0].endsWith('\n') && isInsideCoverageIgnoreRange(sourceCode, position)) {
+      return null;
+    }
+
     return fixer.insertTextBeforeRange([position, position], existingBreak[0]);
   }
 
@@ -43,11 +82,16 @@ function insertBlankLine(fixer, sourceCode, tokens, statement) {
     return null;
   }
 
+  const newline = text.match(lineBreak)?.[0] ?? '\n';
+
+  if (newline.endsWith('\n') && isInsideCoverageIgnoreRange(sourceCode, start)) {
+    return null;
+  }
+
   const siblings = parent.type === 'SwitchCase' ? parent.consequent : parent.body;
   const previousStatement = siblings[siblings.indexOf(statement) - 1];
   const previousStatementLine = lines[previousStatement.loc.start.line - 1];
   const indent = previousStatementLine.match(/^[\t ]*/u)[0];
-  const newline = text.match(lineBreak)?.[0] ?? '\n';
   return fixer.replaceTextRange([start, end], newline + newline + indent);
 }
 
