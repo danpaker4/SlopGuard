@@ -1,6 +1,6 @@
 # `slopguard/named-types-in-functions`
 
-Use a single type name, keyword, or literal type in function parameters, return annotations, local annotations, and generic constraints or defaults. Move inline unions, intersections, object and function shapes, arrays, tuples, and generic types such as `Pick`, `Record`, or `Promise` to a named type.
+Use a single type name, keyword, or literal type — optionally wrapped in `Promise<T>`, `T[]`, or `readonly T[]` — in function parameters, return annotations, local annotations, and generic constraints or defaults. Move inline unions, intersections, object and function shapes, tuples, and other generic types such as `Pick` or `Record` to a named type.
 
 ## Allowed
 
