@@ -14,8 +14,6 @@ Install the plugin and its dependencies from this checkout with `npm install --s
 
 The `/eslint` and `/oxlint` imports are aliases for their respective `custom` presets.
 
-Run ESLint or Oxlint with `--fix` to automatically fix supported lint issues.
-
 ### Oxlint
 
 Choose the example that matches your project's config file.
@@ -102,3 +100,7 @@ export default [
   },
 ];
 ```
+
+## Autofix
+
+Run ESLint or Oxlint with `--fix` to apply supported fixes.
