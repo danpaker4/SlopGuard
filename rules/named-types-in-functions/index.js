@@ -32,6 +32,29 @@ const simpleTypes = new Set([
   'TSVoidKeyword',
 ]);
 
+const nullishTypes = new Set(['TSNullKeyword', 'TSUndefinedKeyword']);
+
+const utilityTypes = new Set([
+  'Awaited',
+  'ConstructorParameters',
+  'Exclude',
+  'Extract',
+  'InstanceType',
+  'NoInfer',
+  'NonNullable',
+  'Omit',
+  'OmitThisParameter',
+  'Parameters',
+  'Partial',
+  'Pick',
+  'Readonly',
+  'Record',
+  'Required',
+  'ReturnType',
+  'ThisParameterType',
+  'ThisType',
+]);
+
 function isInsideFunction(node) {
   const { parent } = node;
   if (!parent || typeBoundaries.has(parent.type)) {
@@ -41,19 +64,30 @@ function isInsideFunction(node) {
   return functionNodes.has(parent.type) || isInsideFunction(parent);
 }
 
-function isPromiseType(node) {
-  return (
-    node.type === 'TSTypeReference' &&
-    node.typeName.type === 'Identifier' &&
-    node.typeName.name === 'Promise' &&
-    node.typeArguments?.params.length === 1 &&
-    isSimpleType(node.typeArguments.params[0])
-  );
+function isNamedGenericType(node) {
+  if (!node.typeArguments) {
+    return true;
+  }
+
+  if (node.typeName.type === 'Identifier' && utilityTypes.has(node.typeName.name)) {
+    return false;
+  }
+
+  return node.typeArguments.params.every(isSimpleType);
+}
+
+function isNullableSimpleType(node) {
+  const nonNullish = node.types.filter(member => !nullishTypes.has(member.type));
+  return nonNullish.length <= 1 && nonNullish.every(member => member.type !== 'TSUnionType' && isSimpleType(member));
 }
 
 function isSimpleType(node) {
   if (simpleTypes.has(node.type)) {
     return true;
+  }
+
+  if (node.type === 'TSUnionType') {
+    return isNullableSimpleType(node);
   }
 
   if (node.type === 'TSArrayType') {
@@ -65,7 +99,7 @@ function isSimpleType(node) {
   }
 
   if (node.type === 'TSTypeReference') {
-    return !node.typeArguments || isPromiseType(node);
+    return isNamedGenericType(node);
   }
 
   return false;

@@ -5,7 +5,7 @@ export default {
     type: 'suggestion',
     schema: [],
     messages: {
-      wrongFilename: "Declare type aliases and interfaces in a file with '.types' or '.port' in its name.",
+      wrongFilename: "Declare type aliases and interfaces in a file with '.types' in its name.",
     },
   },
 
