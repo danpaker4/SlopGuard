@@ -5,12 +5,12 @@ export default {
     type: 'suggestion',
     schema: [],
     messages: {
-      wrongFilename: "Declare type aliases and interfaces in a file with '.types' in its name.",
+      wrongFilename: "Declare type aliases and interfaces in a file with '.types' or '.port' in its name.",
     },
   },
 
   create(context) {
-    if (/\.types(?:\.|$)/u.test(basename(context.physicalFilename))) {
+    if (/\.(?:types|ports?)(?:\.|$)/u.test(basename(context.physicalFilename))) {
       return {};
     }
 

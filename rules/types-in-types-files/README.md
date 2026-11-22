@@ -1,6 +1,6 @@
 # `slopguard/types-in-types-files`
 
-Requires TypeScript type aliases and interfaces to be declared in files with a `.types` segment in the filename, such as `user.types.ts` or `user.types.d.ts`. This rule allows type imports, type re-exports, and inline type annotations in any file.
+Requires TypeScript type aliases and interfaces to be declared in files with a `.types`, `.port`, or `.ports` segment in the filename, such as `user.types.ts`, `user.types.d.ts`, or `user-source.port.ts`. This rule allows type imports, type re-exports, and inline type annotations in any file.
 
 ## Allowed
 
