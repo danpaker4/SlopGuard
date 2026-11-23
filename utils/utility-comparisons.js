@@ -33,6 +33,10 @@ function isZero(node) {
 }
 
 export function getUtilityComparisonMessage(node, sourceCode) {
+  if (node.operator === 'in' && node.left.type !== 'PrivateIdentifier') {
+    return 'preferHasIn';
+  }
+
   const negated = getEqualityNegation(node.operator);
 
   if (negated === undefined) {
