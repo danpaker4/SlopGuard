@@ -4,7 +4,7 @@ Prefer existing utilities for common checks. Use `isNil` for null or undefined a
 
 The rule reports equality and inequality comparisons against `null`, global `undefined`, and zero when the other operand is a `.length` property. Zero-length checks are recognized by syntax. Confirm the value is an array or string before using `isEmpty`. Optional chains are allowed. The rule does not autofix comparisons.
 
-Use `hasIn` for property checks that include inherited properties. Put the call inside a named type guard to preserve TypeScript narrowing at the call site. Pass `[key]` to check a single property, including keys that contain dots. The rule reports ordinary `in` expressions in any scope. `for...in` loops and `#private in object` checks are allowed.
+Use `hasIn` for property checks that include inherited properties. Put the call inside a named type guard to preserve TypeScript narrowing at the call site. Pass `[key]` to check a single property, including keys that contain dots.
 
 ## Allowed
 
@@ -13,7 +13,6 @@ const missing = isNil(value);
 const present = !isNil(value);
 const empty = isEmpty(items);
 const hasItems = !isEmpty(items);
-const matches = value === expected;
 ```
 
 ```ts
