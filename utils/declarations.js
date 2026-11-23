@@ -5,6 +5,11 @@ const typeScriptWrappers = new Set([
   'TSSatisfiesExpression',
   'TSTypeAssertion',
 ]);
+const functionTypes = new Set(['ArrowFunctionExpression', 'FunctionDeclaration', 'FunctionExpression']);
+
+export function getEnclosingFunction(node, sourceCode) {
+  return sourceCode.getAncestors(node).findLast((ancestor) => functionTypes.has(ancestor.type));
+}
 
 export function unwrapTypeScriptExpression(expression) {
   while (typeScriptWrappers.has(expression?.type)) {

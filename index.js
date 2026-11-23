@@ -10,12 +10,14 @@ import noChainedAssertions from './rules/no-chained-assertions/index.js';
 import noComments from './rules/no-comments/index.js';
 import noLet from './rules/no-let/index.js';
 import noMeaninglessUnknownAliases from './rules/no-meaningless-unknown-aliases/index.js';
+import noNestedNamedFunctions from './rules/no-nested-named-functions/index.js';
 import noObjectParameters from './rules/no-object-parameters/index.js';
 import noRedundantTypeof from './rules/no-redundant-typeof/index.js';
 import noTypeofOutsideGuards from './rules/no-typeof-outside-guards/index.js';
 import noUnsafeDictionaryValues from './rules/no-unsafe-dictionary-values/index.js';
 import noVar from './rules/no-var/index.js';
-import preferIsNil from './rules/prefer-is-nil/index.js';
+import preferExistingUtility from './rules/prefer-existing-utility/index.js';
+import preferNamedPredicates from './rules/prefer-named-predicates/index.js';
 import schemasInSchemasFiles from './rules/schemas-in-schemas-files/index.js';
 import singleLineImports from './rules/single-line-imports/index.js';
 import typesInTypesFiles from './rules/types-in-types-files/index.js';
@@ -38,12 +40,14 @@ export default {
     'no-comments': noComments,
     'no-let': noLet,
     'no-meaningless-unknown-aliases': noMeaninglessUnknownAliases,
+    'no-nested-named-functions': noNestedNamedFunctions,
     'no-object-parameters': noObjectParameters,
     'no-redundant-typeof': noRedundantTypeof,
     'no-typeof-outside-guards': noTypeofOutsideGuards,
     'no-unsafe-dictionary-values': noUnsafeDictionaryValues,
     'no-var': noVar,
-    'prefer-is-nil': preferIsNil,
+    'prefer-existing-utility': preferExistingUtility,
+    'prefer-named-predicates': preferNamedPredicates,
     'schemas-in-schemas-files': schemasInSchemasFiles,
     'single-line-imports': singleLineImports,
     'types-in-types-files': typesInTypesFiles,

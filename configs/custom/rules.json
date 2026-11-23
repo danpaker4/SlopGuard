@@ -15,7 +15,7 @@
     "slopguard/no-typeof-outside-guards": "error",
     "slopguard/no-unsafe-dictionary-values": "error",
     "slopguard/no-var": "error",
-    "slopguard/prefer-is-nil": "error",
+    "slopguard/prefer-existing-utility": "error",
     "slopguard/schemas-in-schemas-files": "error",
     "slopguard/single-line-imports": "error",
     "slopguard/types-in-types-files": "error"
