@@ -1,6 +1,6 @@
 # `slopguard/blank-lines-between-control-flow-groups`
 
-Requires a blank line when a group of variable declarations meets a group of standalone expressions, such as function calls, assignments, or `await` statements. Loops, `switch`, and `try` statements also need a blank line between them and neighboring statements. A blank line before an attached comment counts.
+Requires a blank line when a group of variable declarations meets a group of standalone expressions, such as function calls, assignments, or `await` statements. Loops, `switch`, `throw`, and `try` statements also need a blank line between them and neighboring statements. A blank line before an attached comment counts.
 
 This applies to sibling statements in blocks, `switch` cases, and at the top level of a file. The [blank lines around `if` rule](../blank-lines-around-if/README.md) and the [blank line before `return` rule](../blank-line-before-return/README.md) cover those statements.
 

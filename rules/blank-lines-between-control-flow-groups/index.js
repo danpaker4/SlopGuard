@@ -6,6 +6,7 @@ const controlFlowStatements = new Set([
   'ForOfStatement',
   'ForStatement',
   'SwitchStatement',
+  'ThrowStatement',
   'TryStatement',
   'WhileStatement',
 ]);
