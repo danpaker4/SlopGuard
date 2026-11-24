@@ -11,6 +11,7 @@ Use `hasIn` for property checks that include inherited properties. Put the call 
 ```js
 const missing = isNil(value);
 const present = !isNil(value);
+const hasCause = !isUndefined(cause);
 const empty = isEmpty(items);
 const hasItems = !isEmpty(items);
 ```
