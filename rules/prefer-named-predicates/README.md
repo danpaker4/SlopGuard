@@ -2,7 +2,7 @@
 
 Move equality and ordering comparisons into named predicates or use an existing utility. A named function can return the comparison directly or as part of a logical expression. In TypeScript, a named function with an explicit `boolean` return type or type predicate can also use comparisons in intermediate checks.
 
-Enable this opt-in rule by setting `"slopguard/prefer-named-predicates": "warn"` under `rules`. When `prefer-existing-utility` is also enabled, use `"slopguard/prefer-named-predicates": ["warn", { "ignoreUtilityChecks": true }]` to get one diagnostic for each comparison covered by both rules.
+The preset sets `ignoreUtilityChecks` to `true` so that `prefer-existing-utility` handles comparisons covered by both rules. Use `"slopguard/prefer-named-predicates": ["error", { "ignoreUtilityChecks": true }]` to apply the same option in an individual rule configuration.
 
 ## Allowed
 

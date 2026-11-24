@@ -2,7 +2,7 @@
 
 Reports `typeof` comparisons whose result is always true or false. It also reports `typeof null`, which always returns `'object'`. A guard can still narrow an unknown value or distinguish members of a union.
 
-Enable this opt-in rule by setting `"slopguard/no-redundant-typeof": "error"` under `rules`. For checks based on TypeScript types, configure ESLint with `@typescript-eslint/parser` and `parserOptions.projectService: true`. Enable `strictNullChecks` in your `tsconfig.json`, directly or through `strict`. Oxlint and ESLint without type information check expressions with types evident from syntax, such as literals.
+For checks based on TypeScript types, configure ESLint with `@typescript-eslint/parser` and `parserOptions.projectService: true`. Enable `strictNullChecks` in your `tsconfig.json`, directly or through `strict`. Oxlint and ESLint without type information check expressions with types evident from syntax, such as literals.
 
 ## Allowed
 

@@ -11,14 +11,14 @@
 - [`slopguard/no-comments`](./no-comments/README.md) reports line and block comments.
 - [`slopguard/no-let`](./no-let/README.md) reports `let` declarations.
 - [`slopguard/no-meaningless-unknown-aliases`](./no-meaningless-unknown-aliases/README.md) reports type aliases whose right-hand side is `unknown`.
-- [`slopguard/no-nested-named-functions`](./no-nested-named-functions/README.md) reports named helpers declared inside another function. Opt-in.
+- [`slopguard/no-nested-named-functions`](./no-nested-named-functions/README.md) reports named helpers declared inside another function.
 - [`slopguard/no-object-parameters`](./no-object-parameters/README.md) reports `object` as a function parameter type.
-- [`slopguard/no-redundant-typeof`](./no-redundant-typeof/README.md) reports redundant `typeof` checks. Opt-in.
+- [`slopguard/no-redundant-typeof`](./no-redundant-typeof/README.md) reports redundant `typeof` checks.
 - [`slopguard/no-typeof-outside-guards`](./no-typeof-outside-guards/README.md) requires runtime `typeof` checks to be in named type guards, except for existence checks.
 - [`slopguard/no-unsafe-dictionary-values`](./no-unsafe-dictionary-values/README.md) reports `any`, `object`, and `{}` as dictionary value types.
 - [`slopguard/no-var`](./no-var/README.md) reports `var` declarations.
 - [`slopguard/prefer-existing-utility`](./prefer-existing-utility/README.md) prefers `isNil`, `isEmpty`, and `hasIn` for nullish, zero-length, and property checks.
-- [`slopguard/prefer-named-predicates`](./prefer-named-predicates/README.md) requires a named predicate or existing utility for comparisons. Opt-in.
+- [`slopguard/prefer-named-predicates`](./prefer-named-predicates/README.md) requires a named predicate or existing utility for comparisons.
 - [`slopguard/schemas-in-schemas-files`](./schemas-in-schemas-files/README.md) requires file-level Zod schemas to be declared in files with a `.schemas` segment in the name.
 - [`slopguard/single-line-imports`](./single-line-imports/README.md) requires one single-line import declaration per module specifier.
 - [`slopguard/types-in-types-files`](./types-in-types-files/README.md) requires type aliases and interfaces to be declared in files with a `.types` segment in the name.

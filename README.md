@@ -8,7 +8,7 @@ Install the plugin and its dependencies from this checkout with `npm install --s
 
 | Preset | Rules |
 | --- | --- |
-| [`custom`](./rules/README.md) | Enables SlopGuard's default rules as errors. Enable opt-in rules individually. |
+| [`custom`](./rules/README.md) | Enables all SlopGuard rules as errors. |
 | [`existing`](./configs/existing/README.md) | For selected built-in and third-party lint rules. |
 | `combined` | Applies `existing` and `custom`. |
 
