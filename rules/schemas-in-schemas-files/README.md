@@ -1,6 +1,6 @@
 # `slopguard/schemas-in-schemas-files`
 
-Requires file-level Zod schema declarations and direct default exports of Zod schemas to be in files with a `.schemas` segment in the filename, such as `user.schemas.ts` or `user.schemas.js`. The rule recognizes Zod imports, schema builders chained from them, and schemas derived from those declarations in the same file. Local schemas inside functions and blocks can appear in any file.
+Requires file-level Zod schema declarations and direct default exports of Zod schemas to be in files with a `schemas` filename segment, such as `schemas.ts` or `user.schemas.ts`. The rule recognizes Zod imports, schema builders chained from them, and schemas derived from those declarations in the same file. Local schemas inside functions and blocks can appear in any file.
 
 ## Allowed
 

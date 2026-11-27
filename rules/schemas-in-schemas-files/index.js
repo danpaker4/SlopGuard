@@ -7,12 +7,12 @@ export default {
     type: 'suggestion',
     schema: [],
     messages: {
-      wrongFilename: "Declare file-level schemas in a file with '.schemas' in its name.",
+      wrongFilename: "Declare file-level schemas in a file with a 'schemas' filename segment.",
     },
   },
 
   create(context) {
-    if (/\.schemas(?:\.|$)/u.test(basename(context.physicalFilename))) {
+    if (/(?:^|\.)schemas(?:\.|$)/u.test(basename(context.physicalFilename))) {
       return {};
     }
 

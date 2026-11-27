@@ -63,12 +63,12 @@ export default {
     type: 'suggestion',
     schema: [],
     messages: {
-      wrongFilename: "Declare file-level constants in a file with '.consts' in its name.",
+      wrongFilename: "Declare file-level constants in a file with a 'consts' filename segment.",
     },
   },
 
   create(context) {
-    if (/\.consts(?:\.|$)/u.test(basename(context.physicalFilename))) {
+    if (/(?:^|\.)consts(?:\.|$)/u.test(basename(context.physicalFilename))) {
       return {};
     }
 

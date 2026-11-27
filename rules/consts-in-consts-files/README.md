@@ -1,6 +1,6 @@
 # `slopguard/consts-in-consts-files`
 
-Requires file-level static `const` declarations (primitives, regexes, static arithmetic/template expressions, and plain arrays/objects of those, including `as const` and `Object.freeze`) to be in files with a `.consts` segment in the filename, such as `retry.consts.ts` or `retry.consts.js`. Functions, runtime expressions (such as function calls, `new`, or wired registries/handlers), and local `const` declarations inside functions and blocks can appear in any file. Constants with `schema` in their name are exempt from this rule; declare schemas in `.schemas` files (see [`slopguard/schemas-in-schemas-files`](../schemas-in-schemas-files/README.md)).
+Requires file-level static `const` declarations (primitives, regexes, static arithmetic/template expressions, and plain arrays/objects of those, including `as const` and `Object.freeze`) to be in files with a `consts` filename segment, such as `consts.ts` or `retry.consts.ts`. Functions, runtime expressions (such as function calls, `new`, or wired registries/handlers), and local `const` declarations inside functions and blocks can appear in any file. Constants with `schema` in their name are exempt from this rule; declare schemas in `.schemas` files (see [`slopguard/schemas-in-schemas-files`](../schemas-in-schemas-files/README.md)).
 
 ## Allowed
 

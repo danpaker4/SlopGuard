@@ -4,11 +4,13 @@
 - [`slopguard/blank-lines-around-if`](./blank-lines-around-if/README.md) requires blank lines between `if` statements and adjacent statements.
 - [`slopguard/blank-lines-between-control-flow-groups`](./blank-lines-between-control-flow-groups/README.md) requires blank lines between variable declarations and standalone expressions, and around loops, `switch`, `throw`, and `try` statements.
 - [`slopguard/blank-lines-between-declarations`](./blank-lines-between-declarations/README.md) requires a blank line between adjacent function declarations, type aliases, interfaces, and file- or block-scoped `const` declarations outside functions.
-- [`slopguard/consts-in-consts-files`](./consts-in-consts-files/README.md) requires file-level `const` declarations to be in files with a `.consts` segment in the name. Arrow functions and function expressions can be declared in any file.
+- [`slopguard/consts-in-consts-files`](./consts-in-consts-files/README.md) requires file-level `const` declarations to be in files with a `consts` filename segment, such as `consts.ts` or `retry.consts.ts`. Arrow functions and function expressions can be declared in any file.
+- [`slopguard/max-files-per-directory`](./max-files-per-directory/README.md) limits each directory to eight direct files by default.
 - [`slopguard/named-types-in-functions`](./named-types-in-functions/README.md) requires named types for inline type combinations in functions.
 - [`slopguard/no-any`](./no-any/README.md) reports explicit TypeScript `any` types.
 - [`slopguard/no-chained-assertions`](./no-chained-assertions/README.md) reports consecutive TypeScript type assertions.
 - [`slopguard/no-comments`](./no-comments/README.md) reports line and block comments.
+- [`slopguard/no-for`](./no-for/README.md) reports `for`, `for...in`, and `for...of` loops and prefers `forEach` where applicable.
 - [`slopguard/no-let`](./no-let/README.md) reports `let` declarations.
 - [`slopguard/no-meaningless-unknown-aliases`](./no-meaningless-unknown-aliases/README.md) reports type aliases whose right-hand side is `unknown`.
 - [`slopguard/no-nested-named-functions`](./no-nested-named-functions/README.md) reports named helpers declared inside another function.
@@ -19,6 +21,6 @@
 - [`slopguard/no-var`](./no-var/README.md) reports `var` declarations.
 - [`slopguard/prefer-existing-utility`](./prefer-existing-utility/README.md) prefers `isNil`, `isEmpty`, and `hasIn` for nullish, zero-length, and property checks.
 - [`slopguard/prefer-named-predicates`](./prefer-named-predicates/README.md) requires a named predicate or existing utility for comparisons.
-- [`slopguard/schemas-in-schemas-files`](./schemas-in-schemas-files/README.md) requires file-level Zod schemas to be declared in files with a `.schemas` segment in the name.
+- [`slopguard/schemas-in-schemas-files`](./schemas-in-schemas-files/README.md) requires file-level Zod schemas to be declared in files with a `schemas` filename segment, such as `schemas.ts` or `user.schemas.ts`.
 - [`slopguard/single-line-imports`](./single-line-imports/README.md) requires one single-line import declaration per module specifier.
-- [`slopguard/types-in-types-files`](./types-in-types-files/README.md) requires type aliases and interfaces to be declared in files with a `.types` segment in the name.
+- [`slopguard/types-in-types-files`](./types-in-types-files/README.md) requires type aliases and interfaces to be declared in files such as `types.ts` and `user.types.ts`, or in files with a `.port` or `.ports` segment.

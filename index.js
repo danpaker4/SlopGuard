@@ -4,10 +4,12 @@ import blankLinesAroundIf from './rules/blank-lines-around-if/index.js';
 import blankLinesBetweenControlFlowGroups from './rules/blank-lines-between-control-flow-groups/index.js';
 import blankLinesBetweenDeclarations from './rules/blank-lines-between-declarations/index.js';
 import constsInConstsFiles from './rules/consts-in-consts-files/index.js';
+import maxFilesPerDirectory from './rules/max-files-per-directory/index.js';
 import namedTypesInFunctions from './rules/named-types-in-functions/index.js';
 import noAny from './rules/no-any/index.js';
 import noChainedAssertions from './rules/no-chained-assertions/index.js';
 import noComments from './rules/no-comments/index.js';
+import noFor from './rules/no-for/index.js';
 import noLet from './rules/no-let/index.js';
 import noMeaninglessUnknownAliases from './rules/no-meaningless-unknown-aliases/index.js';
 import noNestedNamedFunctions from './rules/no-nested-named-functions/index.js';
@@ -34,10 +36,12 @@ export default {
     'blank-lines-between-control-flow-groups': blankLinesBetweenControlFlowGroups,
     'blank-lines-between-declarations': blankLinesBetweenDeclarations,
     'consts-in-consts-files': constsInConstsFiles,
+    'max-files-per-directory': maxFilesPerDirectory,
     'named-types-in-functions': namedTypesInFunctions,
     'no-any': noAny,
     'no-chained-assertions': noChainedAssertions,
     'no-comments': noComments,
+    'no-for': noFor,
     'no-let': noLet,
     'no-meaningless-unknown-aliases': noMeaninglessUnknownAliases,
     'no-nested-named-functions': noNestedNamedFunctions,
