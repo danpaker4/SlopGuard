@@ -10,6 +10,7 @@ import noAny from './rules/no-any/index.js';
 import noChainedAssertions from './rules/no-chained-assertions/index.js';
 import noComments from './rules/no-comments/index.js';
 import noFor from './rules/no-for/index.js';
+import noHelpersInClassFiles from './rules/no-helpers-in-class-files/index.js';
 import noLet from './rules/no-let/index.js';
 import noMeaninglessUnknownAliases from './rules/no-meaningless-unknown-aliases/index.js';
 import noNestedNamedFunctions from './rules/no-nested-named-functions/index.js';
@@ -42,6 +43,7 @@ export default {
     'no-chained-assertions': noChainedAssertions,
     'no-comments': noComments,
     'no-for': noFor,
+    'no-helpers-in-class-files': noHelpersInClassFiles,
     'no-let': noLet,
     'no-meaningless-unknown-aliases': noMeaninglessUnknownAliases,
     'no-nested-named-functions': noNestedNamedFunctions,

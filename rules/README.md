@@ -11,6 +11,7 @@
 - [`slopguard/no-chained-assertions`](./no-chained-assertions/README.md) reports consecutive TypeScript type assertions.
 - [`slopguard/no-comments`](./no-comments/README.md) reports line and block comments.
 - [`slopguard/no-for`](./no-for/README.md) reports `for`, `for...in`, and `for...of` loops and prefers `forEach` where applicable.
+- [`slopguard/no-helpers-in-class-files`](./no-helpers-in-class-files/README.md) reports unexported file-level functions in files that declare a class.
 - [`slopguard/no-let`](./no-let/README.md) reports `let` declarations.
 - [`slopguard/no-meaningless-unknown-aliases`](./no-meaningless-unknown-aliases/README.md) reports type aliases whose right-hand side is `unknown`.
 - [`slopguard/no-nested-named-functions`](./no-nested-named-functions/README.md) reports named helpers declared inside another function.

@@ -11,6 +11,7 @@
     "slopguard/no-chained-assertions": "error",
     "slopguard/no-comments": "error",
     "slopguard/no-for": "error",
+    "slopguard/no-helpers-in-class-files": "error",
     "slopguard/no-let": "error",
     "slopguard/no-meaningless-unknown-aliases": "error",
     "slopguard/no-nested-named-functions": "error",
