@@ -1,6 +1,6 @@
 # `slopguard/no-helpers-in-class-files`
 
-Declare file-level helpers in a dedicated utils file, such as `collection.initializer.utils.ts`, and import them where needed. The rule reports unexported file-level function declarations and variables initialized with an arrow function or function expression anywhere in a file with a class declaration. Imports, types, other variables, and exported functions are allowed.
+Declare file-level helpers in a dedicated utils file, such as `collection.initializer.utils.ts`, and import them where needed. In files with a class declaration, the rule reports file-level functions and variables initialized with an arrow function or function expression, including named and default exports. Imports, types, other variables, and class methods are allowed.
 
 ## Allowed
 
@@ -37,7 +37,7 @@ export class CollectionInitializer {
 ## Reports an error
 
 ```ts
-const isCollectionEmpty = (size: number): boolean => size === 0;
+export const isCollectionEmpty = (size: number): boolean => size === 0;
 
 export class CollectionInitializer {
   isEmpty(size: number): boolean {

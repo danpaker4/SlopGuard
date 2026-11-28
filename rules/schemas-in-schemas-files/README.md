@@ -1,6 +1,6 @@
 # `slopguard/schemas-in-schemas-files`
 
-Requires file-level Zod schema declarations and direct default exports of Zod schemas to be in files with a `schemas` filename segment, such as `schemas.ts` or `user.schemas.ts`. The rule recognizes Zod imports, schema builders chained from them, and schemas derived from those declarations in the same file. Local schemas inside functions and blocks can appear in any file.
+Requires file-level Zod and Joi schema declarations and direct default exports of those schemas to be in files with a `schemas` filename segment, such as `schemas.ts` or `user.schemas.ts`. The rule recognizes imports from either library, chained schema builders, and schemas derived from those declarations in the same file. Local schemas inside functions and blocks can appear in any file.
 
 ## Allowed
 
@@ -34,9 +34,17 @@ import { z } from 'zod';
 export const userSchema = z.object({ name: z.string() });
 ```
 
+`page.event.ts`
+
+```typescript
+import Joi from 'joi';
+
+const pageSchema = Joi.object({ skip: Joi.number().required() });
+```
+
 ## Disable the rule
 
-To allow a Zod schema in another file, place the comment immediately above the line with the declaration. The comment applies only to the following line.
+To allow a schema in another file, place the comment immediately above the line with the declaration. The comment applies only to the following line.
 
 ### ESLint
 

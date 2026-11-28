@@ -11,7 +11,7 @@
 - [`slopguard/no-chained-assertions`](./no-chained-assertions/README.md) reports consecutive TypeScript type assertions.
 - [`slopguard/no-comments`](./no-comments/README.md) reports line and block comments.
 - [`slopguard/no-for`](./no-for/README.md) reports `for`, `for...in`, and `for...of` loops and prefers `forEach` where applicable.
-- [`slopguard/no-helpers-in-class-files`](./no-helpers-in-class-files/README.md) reports unexported file-level functions in files that declare a class.
+- [`slopguard/no-helpers-in-class-files`](./no-helpers-in-class-files/README.md) reports file-level functions, including exports, in files that declare a class.
 - [`slopguard/no-let`](./no-let/README.md) reports `let` declarations.
 - [`slopguard/no-meaningless-unknown-aliases`](./no-meaningless-unknown-aliases/README.md) reports type aliases whose right-hand side is `unknown`.
 - [`slopguard/no-nested-named-functions`](./no-nested-named-functions/README.md) reports named helpers declared inside another function.
@@ -22,6 +22,6 @@
 - [`slopguard/no-var`](./no-var/README.md) reports `var` declarations.
 - [`slopguard/prefer-existing-utility`](./prefer-existing-utility/README.md) prefers `isNil`, `isEmpty`, and `hasIn` for nullish, zero-length, and property checks.
 - [`slopguard/prefer-named-predicates`](./prefer-named-predicates/README.md) requires a named predicate or existing utility for comparisons.
-- [`slopguard/schemas-in-schemas-files`](./schemas-in-schemas-files/README.md) requires file-level Zod schemas to be declared in files with a `schemas` filename segment, such as `schemas.ts` or `user.schemas.ts`.
+- [`slopguard/schemas-in-schemas-files`](./schemas-in-schemas-files/README.md) requires file-level Zod and Joi schemas to be declared in files with a `schemas` filename segment, such as `schemas.ts` or `user.schemas.ts`.
 - [`slopguard/single-line-imports`](./single-line-imports/README.md) requires one single-line import declaration per module specifier.
 - [`slopguard/types-in-types-files`](./types-in-types-files/README.md) requires type aliases and interfaces to be declared in files such as `types.ts` and `user.types.ts`, or in files with a `.port` or `.ports` segment.
