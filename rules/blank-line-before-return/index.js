@@ -1,12 +1,12 @@
-import { reportMissingBlankLineBefore } from '../../utils/statement-padding.js';
+import { reportMissingBlankLineBefore, withoutEmptyStatements } from '../../utils/statement-padding.js';
 
 function followsAnotherStatement(node) {
   const { parent } = node;
   if (parent.type === 'BlockStatement') {
-    return parent.body[0] !== node;
+    return withoutEmptyStatements(parent.body)[0] !== node;
   }
 
-  return parent.type === 'SwitchCase' && parent.consequent[0] !== node;
+  return parent.type === 'SwitchCase' && withoutEmptyStatements(parent.consequent)[0] !== node;
 }
 
 export default {

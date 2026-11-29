@@ -1,4 +1,4 @@
-import { reportMissingBlankLineBefore } from '../../utils/statement-padding.js';
+import { reportMissingBlankLineBefore, withoutEmptyStatements } from '../../utils/statement-padding.js';
 
 export default {
   meta: {
@@ -13,8 +13,10 @@ export default {
 
   create(context) {
     function checkStatements(statements) {
-      for (const [index, statement] of statements.entries()) {
-        const previous = statements[index - 1];
+      const paddedStatements = withoutEmptyStatements(statements);
+
+      for (const [index, statement] of paddedStatements.entries()) {
+        const previous = paddedStatements[index - 1];
         if (!previous) {
           continue;
         }

@@ -88,11 +88,15 @@ function insertBlankLine(fixer, sourceCode, tokens, statement) {
     return null;
   }
 
-  const siblings = parent.type === 'SwitchCase' ? parent.consequent : parent.body;
+  const siblings = withoutEmptyStatements(parent.type === 'SwitchCase' ? parent.consequent : parent.body);
   const previousStatement = siblings[siblings.indexOf(statement) - 1];
   const previousStatementLine = lines[previousStatement.loc.start.line - 1];
   const indent = previousStatementLine.match(/^[\t ]*/u)[0];
   return fixer.replaceTextRange([start, end], newline + newline + indent);
+}
+
+export function withoutEmptyStatements(statements) {
+  return statements.filter(statement => statement.type !== 'EmptyStatement');
 }
 
 export function reportMissingBlankLineBefore(context, statement, messageId, node = statement) {
