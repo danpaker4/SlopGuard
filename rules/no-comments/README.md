@@ -1,6 +1,6 @@
 # `slopguard/no-comments`
 
-Reports line and block comments, including JSDoc. ESLint and Oxlint disable and enable directives are allowed so you can still make rule exceptions.
+Reports line and block comments, including JSDoc. ESLint and Oxlint disable and enable directives are allowed so you can still make rule exceptions. TypeScript `@ts-expect-error` directives are also allowed, including any description after them; other `@ts-` directives such as `@ts-ignore` are still reported.
 
 Comments may also start with `WARNING:`, `SAFETY:`, or `ATTENTION:` followed by a non-empty explanation.
 
@@ -13,6 +13,9 @@ const url = 'https://example.com';
 // WARNING: Round only after summing. Rounding each line can change the invoice total.
 /* SAFETY: The schema validates every record before it reaches this code. */
 // ATTENTION: Keep the legacy parser until all workers have upgraded.
+
+// @ts-expect-error The legacy client has no type for this option.
+legacyClient.connect({ retries: 3 });
 ```
 
 ## Reports an error
@@ -25,6 +28,9 @@ const count = 0;
 const limit = 10;
 
 // WARNING:
+
+// @ts-ignore
+legacyClient.connect({ retries: 3 });
 ```
 
 ## Disable the rule

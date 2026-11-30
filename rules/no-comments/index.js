@@ -1,4 +1,5 @@
 const lintDirective = /^(?:eslint|oxlint)-(?:disable(?:-next-line|-line)?|enable)(?:\s|$)/u;
+const typeScriptDirective = /^@ts-expect-error(?![\w-])/u;
 const labeledExplanation = /^(?:WARNING|SAFETY|ATTENTION):\s*\S/u;
 
 export default {
@@ -23,7 +24,7 @@ export default {
             ? commentText.replace(/^[ \t]*\*+/gmu, '').trimStart()
             : commentText;
 
-          if (!lintDirective.test(commentText) && !labeledExplanation.test(commentBody)) {
+          if (!lintDirective.test(commentText) && !typeScriptDirective.test(commentBody) && !labeledExplanation.test(commentBody)) {
             context.report({ loc: comment.loc, messageId: 'unexpectedComment' });
           }
         }
