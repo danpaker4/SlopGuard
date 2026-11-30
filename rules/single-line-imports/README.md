@@ -23,7 +23,7 @@ import {
 
 ## Autofix
 
-Run ESLint or Oxlint with `--fix` to collapse line breaks between tokens in a multiline import. The fix preserves string literals and leaves imports with internal comments or multiline string literals for manual editing. Duplicate imports are reported for manual consolidation.
+Run ESLint or Oxlint with `--fix` to collapse line breaks between tokens in a multiline import and to merge a duplicate import into the first import of the same module. The fix preserves string literals and type-only imports, and leaves imports with internal comments, multiline string literals, namespace imports, different default names, type-only default imports, or import attributes for manual editing. A file with several duplicates of one module may need more than one Oxlint `--fix` run.
 
 ## Disable the rule
 
