@@ -1,5 +1,7 @@
 import { readdirSync } from 'node:fs';
-import { dirname, isAbsolute } from 'node:path';
+import { dirname, extname, isAbsolute } from 'node:path';
+
+const SOURCE_EXTENSIONS = new Set(['.js', '.jsx', '.mjs', '.cjs', '.ts', '.tsx', '.mts', '.cts']);
 
 export default {
   meta: {
@@ -10,7 +12,7 @@ export default {
       additionalProperties: false,
     }],
     messages: {
-      tooManyFiles: 'This directory contains {{count}} files. The maximum is {{max}}.',
+      tooManyFiles: 'This directory contains {{count}} JavaScript and TypeScript files. The maximum is {{max}}.',
     },
   },
 
@@ -35,7 +37,7 @@ export default {
           throw error;
         }
 
-        const count = entries.filter(entry => entry.isFile()).length;
+        const count = entries.filter(entry => entry.isFile() && SOURCE_EXTENSIONS.has(extname(entry.name))).length;
         if (count > max) {
           const { sourceCode } = context;
           const location = sourceCode.getFirstToken(node)?.loc.start

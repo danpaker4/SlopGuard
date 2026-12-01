@@ -5,7 +5,7 @@
 - [`slopguard/blank-lines-between-control-flow-groups`](./blank-lines-between-control-flow-groups/README.md) requires blank lines between variable declarations and standalone expressions, and around loops, `switch`, `throw`, and `try` statements.
 - [`slopguard/blank-lines-between-declarations`](./blank-lines-between-declarations/README.md) requires a blank line between adjacent function declarations, type aliases, interfaces, and file- or block-scoped `const` declarations outside functions.
 - [`slopguard/consts-in-consts-files`](./consts-in-consts-files/README.md) requires file-level `const` declarations to be in files with a `consts` filename segment, such as `consts.ts` or `retry.consts.ts`. Arrow functions and function expressions can be declared in any file.
-- [`slopguard/max-files-per-directory`](./max-files-per-directory/README.md) limits each directory to eight direct files by default.
+- [`slopguard/max-files-per-directory`](./max-files-per-directory/README.md) limits each directory to eight direct JavaScript and TypeScript files by default.
 - [`slopguard/named-types-in-functions`](./named-types-in-functions/README.md) requires named types for inline type combinations in functions.
 - [`slopguard/no-any`](./no-any/README.md) reports explicit TypeScript `any` types.
 - [`slopguard/no-chained-assertions`](./no-chained-assertions/README.md) reports consecutive TypeScript type assertions.
