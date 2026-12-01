@@ -11,13 +11,14 @@ function isGlobalUndefined(scope) {
   return !scope.upper || isGlobalUndefined(scope.upper);
 }
 
-function isNilOperand(node, sourceCode) {
-  if (node.type === 'Literal') {
-    return node.value === null;
+function getNullishOperandKind(node, sourceCode) {
+  if (node.type === 'Literal' && node.value === null) {
+    return 'null';
   }
 
-  return node.type === 'Identifier' && node.name === 'undefined'
-    && isGlobalUndefined(sourceCode.getScope(node));
+  if (node.type === 'Identifier' && node.name === 'undefined' && isGlobalUndefined(sourceCode.getScope(node))) {
+    return 'undefined';
+  }
 }
 
 function isLength(node) {
@@ -43,12 +44,21 @@ export function getUtilityComparisonMessage(node, sourceCode) {
     return undefined;
   }
 
-  if (isNilOperand(node.left, sourceCode) || isNilOperand(node.right, sourceCode)) {
+  const left = unwrapTypeScriptExpression(node.left);
+  const right = unwrapTypeScriptExpression(node.right);
+  const nullishOperand = getNullishOperandKind(left, sourceCode) ?? getNullishOperandKind(right, sourceCode);
+
+  if (nullishOperand && (node.operator === '==' || node.operator === '!=')) {
     return negated ? 'preferNegatedIsNil' : 'preferIsNil';
   }
 
-  const left = unwrapTypeScriptExpression(node.left);
-  const right = unwrapTypeScriptExpression(node.right);
+  if (nullishOperand === 'null') {
+    return negated ? 'preferNegatedIsNull' : 'preferIsNull';
+  }
+
+  if (nullishOperand === 'undefined') {
+    return negated ? 'preferNegatedIsUndefined' : 'preferIsUndefined';
+  }
 
   if ((isLength(left) && isZero(right)) || (isZero(left) && isLength(right))) {
     return negated ? 'preferNegatedIsEmpty' : 'preferIsEmpty';

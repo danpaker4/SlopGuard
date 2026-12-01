@@ -1,14 +1,19 @@
 # `slopguard/prefer-existing-utility`
 
-Prefer existing utilities for common checks. Use `isNil` for null or undefined and `isEmpty` for empty arrays or strings. Negate the utility call for the inverse check.
+Prefer existing utilities for common checks. Use `isNull` for strict comparisons with `null` and `isUndefined` for strict comparisons with global `undefined`. Use `isNil` for loose comparisons with either value, which match both `null` and `undefined`. Negate the utility call for the inverse check.
 
-The rule reports equality and inequality comparisons against `null`, global `undefined`, and zero when the other operand is a `.length` property. Zero-length checks are recognized by syntax. Confirm the value is an array or string before using `isEmpty`. Optional chains are allowed. The rule does not autofix comparisons.
+Import the utility from the workspace's `lodash` or `lodash-es` dependency. Add `lodash` to the workspace if neither is declared.
+
+The rule recognizes zero-length checks by syntax. Confirm the value is an array or string before using `isEmpty`. Optional chains are allowed. The rule reports diagnostics without autofixing comparisons.
 
 Use `hasIn` for property checks that include inherited properties. Put the call inside a named type guard to preserve TypeScript narrowing at the call site. Pass `[key]` to check a single property, including keys that contain dots.
 
 ## Allowed
 
 ```js
+import { isEmpty, isNil, isNull, isUndefined } from 'lodash-es';
+
+const shouldClear = isNull(value);
 const missing = isNil(value);
 const present = !isNil(value);
 const hasCause = !isUndefined(cause);
@@ -30,6 +35,7 @@ function hasSnapshotData(payload: SnapshotPayload): payload is SnapshotWithData 
 ## Reports an error
 
 ```js
+const shouldClear = value === null;
 const missing = value == null;
 const present = undefined !== value;
 const empty = items.length === 0;
