@@ -1,6 +1,6 @@
 # `slopguard/no-for`
 
-Reports `for`, `for...in`, and `for...of` loops, including `for await...of`. Prefer `forEach` where it preserves the loop's behavior. Use an exception when the loop needs to exit early or await each iteration in sequence.
+Reports `for`, `for...in`, and `for...of` loops, including `for await...of`. Prefer `forEach` for synchronous callbacks when it preserves the loop's behavior.
 
 ## Allowed
 
@@ -20,7 +20,7 @@ for (const item of items) {
 
 ## Disable the rule
 
-Place the applicable comment immediately above the loop.
+Use a rule exception for loops that need control flow such as `break`. Place the applicable comment immediately above the loop.
 
 ### ESLint
 
@@ -43,3 +43,13 @@ for (const item of items) {
 ### Entire project
 
 Set `"slopguard/no-for": "off"` under `rules` in the lint config.
+
+## Sequential async work
+
+Use `p-map` with `concurrency: 1` when every item in a finite input should be processed in sequence. Return the promise from the mapper so each operation finishes before the next starts.
+
+```js
+import pMap from 'p-map';
+
+await pMap(items, (item) => processItem(item), { concurrency: 1 });
+```
