@@ -2,11 +2,15 @@
 
 Reports line and block comments, including JSDoc. ESLint and Oxlint disable and enable directives are allowed so you can still make rule exceptions. TypeScript `@ts-expect-error` directives are also allowed, including any description after them; other `@ts-` directives such as `@ts-ignore` are still reported.
 
+The rule allows TypeScript triple-slash `<reference ... />` directives and Node's `/* node:coverage ignore next */` pragma with an optional line count.
+
 Comments may also start with `WARNING:`, `SAFETY:`, or `ATTENTION:` followed by a non-empty explanation.
 
 ## Allowed
 
 ```js
+/// <reference types="vite/client" />
+
 const count = 0;
 const url = 'https://example.com';
 
@@ -16,6 +20,9 @@ const url = 'https://example.com';
 
 // @ts-expect-error The legacy client has no type for this option.
 legacyClient.connect({ retries: 3 });
+
+/* node:coverage ignore next */
+if (process.env.DEBUG) console.log('Debug mode enabled');
 ```
 
 ## Reports an error
@@ -23,6 +30,8 @@ legacyClient.connect({ retries: 3 });
 ```js
 // Initialize the count.
 const count = 0;
+
+/// Extra slashes still make this a comment.
 
 /* Set the limit. */
 const limit = 10;

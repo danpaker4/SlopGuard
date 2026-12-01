@@ -1,5 +1,7 @@
 const lintDirective = /^(?:eslint|oxlint)-(?:disable(?:-next-line|-line)?|enable)(?:\s|$)/u;
 const typeScriptDirective = /^@ts-expect-error(?![\w-])/u;
+const tripleSlashReference = /^\/\s*<reference(?:\s+[\w-]+\s*=\s*(?:"[^"]*"|'[^']*'))*\s+(?:path|types|lib|no-default-lib)\s*=\s*(?:"[^"]*"|'[^']*')(?:\s+[\w-]+\s*=\s*(?:"[^"]*"|'[^']*'))*\s*\/>\s*$/u;
+const nodeCoverageIgnore = /^ node:coverage ignore next (?:\d+ )?$/u;
 const labeledExplanation = /^(?:WARNING|SAFETY|ATTENTION):\s*\S/u;
 
 export default {
@@ -24,9 +26,17 @@ export default {
             ? commentText.replace(/^[ \t]*\*+/gmu, '').trimStart()
             : commentText;
 
-          if (!lintDirective.test(commentText) && !typeScriptDirective.test(commentBody) && !labeledExplanation.test(commentBody)) {
-            context.report({ loc: comment.loc, messageId: 'unexpectedComment' });
+          if (
+            lintDirective.test(commentText) ||
+            typeScriptDirective.test(commentBody) ||
+            labeledExplanation.test(commentBody) ||
+            (comment.type === 'Line' && tripleSlashReference.test(comment.value)) ||
+            (comment.type === 'Block' && nodeCoverageIgnore.test(comment.value))
+          ) {
+            continue;
           }
+
+          context.report({ loc: comment.loc, messageId: 'unexpectedComment' });
         }
       },
     };

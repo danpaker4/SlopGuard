@@ -9,7 +9,7 @@
 - [`slopguard/named-types-in-functions`](./named-types-in-functions/README.md) requires named types for inline type combinations in functions.
 - [`slopguard/no-any`](./no-any/README.md) reports explicit TypeScript `any` types.
 - [`slopguard/no-chained-assertions`](./no-chained-assertions/README.md) reports consecutive TypeScript type assertions.
-- [`slopguard/no-comments`](./no-comments/README.md) reports line and block comments.
+- [`slopguard/no-comments`](./no-comments/README.md) reports line and block comments, with exceptions for supported tool directives and labeled explanations.
 - [`slopguard/no-for`](./no-for/README.md) reports `for`, `for...in`, and `for...of` loops and prefers `forEach` where applicable.
 - [`slopguard/no-helpers-in-class-files`](./no-helpers-in-class-files/README.md) reports file-level functions, including exports, in files that declare a class.
 - [`slopguard/no-let`](./no-let/README.md) reports `let` declarations.
