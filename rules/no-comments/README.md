@@ -6,6 +6,8 @@ The rule allows TypeScript triple-slash `<reference ... />` directives and Node'
 
 Comments may also start with `WARNING:`, `SAFETY:`, or `ATTENTION:` followed by a non-empty explanation.
 
+JSDoc comments (`/** ... */`) that start with a `@deprecated` tag are allowed, so `typescript/no-deprecated` and editors can show the deprecation. Text after the tag, including later lines, is the deprecation message. A JSDoc comment with a description or another tag before `@deprecated` is still reported, as are `@deprecated` line comments and non-JSDoc block comments.
+
 ## Allowed
 
 ```js
@@ -23,6 +25,18 @@ legacyClient.connect({ retries: 3 });
 
 /* node:coverage ignore next */
 if (process.env.DEBUG) console.log('Debug mode enabled');
+
+/** @deprecated */
+export const oldLimit = 10;
+
+/** @deprecated Use registerPayloadValidator. */
+export function registerValidator() {}
+
+/**
+ * @deprecated Use createPayloadClient.
+ * Removed in the next major version.
+ */
+export function createClient() {}
 ```
 
 ## Reports an error
@@ -40,6 +54,15 @@ const limit = 10;
 
 // @ts-ignore
 legacyClient.connect({ retries: 3 });
+
+// @deprecated Use registerPayloadValidator.
+
+/* @deprecated Use registerPayloadValidator. */
+
+/**
+ * Registers a validator for incoming messages.
+ * @deprecated Use registerPayloadValidator.
+ */
 ```
 
 ## Disable the rule

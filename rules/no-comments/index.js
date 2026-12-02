@@ -3,6 +3,7 @@ const typeScriptDirective = /^@ts-expect-error(?![\w-])/u;
 const tripleSlashReference = /^\/\s*<reference(?:\s+[\w-]+\s*=\s*(?:"[^"]*"|'[^']*'))*\s+(?:path|types|lib|no-default-lib)\s*=\s*(?:"[^"]*"|'[^']*')(?:\s+[\w-]+\s*=\s*(?:"[^"]*"|'[^']*'))*\s*\/>\s*$/u;
 const nodeCoverageIgnore = /^ node:coverage ignore next (?:\d+ )?$/u;
 const labeledExplanation = /^(?:WARNING|SAFETY|ATTENTION):\s*\S/u;
+const deprecatedTag = /^@deprecated(?:\s|$)/u;
 
 export default {
   meta: {
@@ -31,7 +32,8 @@ export default {
             typeScriptDirective.test(commentBody) ||
             labeledExplanation.test(commentBody) ||
             (comment.type === 'Line' && tripleSlashReference.test(comment.value)) ||
-            (comment.type === 'Block' && nodeCoverageIgnore.test(comment.value))
+            (comment.type === 'Block' && nodeCoverageIgnore.test(comment.value)) ||
+            (comment.type === 'Block' && comment.value.startsWith('*') && deprecatedTag.test(commentBody))
           ) {
             continue;
           }
