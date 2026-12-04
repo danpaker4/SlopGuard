@@ -1,8 +1,29 @@
 {
-  "name": "eslint-plugin-slopguard",
+  "name": "slopguard-plugin",
   "version": "0.1.0",
   "description": "Custom lint rules for ESLint and Oxlint",
+  "keywords": [
+    "eslint",
+    "eslintplugin",
+    "eslint-plugin",
+    "oxlint",
+    "oxlintplugin",
+    "oxlint-plugin",
+    "lint",
+    "anti-slop",
+    "javascript",
+    "typescript"
+  ],
+  "homepage": "https://github.com/danpaker4/SlopGuard#readme",
+  "bugs": {
+    "url": "https://github.com/danpaker4/SlopGuard/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/danpaker4/SlopGuard.git"
+  },
   "license": "MIT",
+  "author": "Dan Paker",
   "type": "module",
   "exports": {
     ".": "./index.js",
@@ -15,7 +36,27 @@
     "./oxlint/existing": "./configs/existing/oxlint/index.js",
     "./oxlint/combined": "./configs/combined/oxlint/index.js"
   },
-  "files": ["index.js", "configs/", "rules/", "utils/"],
+  "files": [
+    "index.js",
+    "configs/",
+    "rules/",
+    "utils/"
+  ],
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  },
+  "peerDependencies": {
+    "eslint": "^9.0.0 || ^10.0.0",
+    "oxlint": ">=1.55.0"
+  },
+  "peerDependenciesMeta": {
+    "eslint": {
+      "optional": true
+    },
+    "oxlint": {
+      "optional": true
+    }
+  },
   "dependencies": {
     "@stylistic/eslint-plugin": "^6.0.1",
     "@typescript-eslint/eslint-plugin": "^8.65.0",
