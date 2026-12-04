@@ -1,6 +1,8 @@
 # `slopguard/no-helpers-in-class-files`
 
-Declare file-level helpers in a dedicated utils file, such as `collection.initializer.utils.ts`, and import them where needed. In files with a class declaration, the rule reports file-level functions and variables initialized with an arrow function or function expression, including named and default exports. Imports, types, other variables, and class methods are allowed.
+Keep class files limited to classes. Declare file-level helpers in a dedicated utils file, such as `collection.initializer.utils.ts`, and file-level values in a dedicated consts file, such as `collection.initializer.consts.ts`, and import them where needed. In files with a class declaration, the rule reports file-level functions and variables, including named and default exports. Imports, types, ambient `declare` variables, classes, and class members are allowed.
+
+Variables whose initializer uses `import.meta`, `__filename`, or `__dirname`, such as `basename(fileURLToPath(import.meta.url))`, are allowed because their value depends on the file that declares them.
 
 ## Allowed
 
@@ -34,6 +36,14 @@ export class CollectionInitializer {
 }
 ```
 
+```ts
+const currentFileName = basename(fileURLToPath(import.meta.url));
+
+export class CollectionInitializer {
+  readonly source = currentFileName;
+}
+```
+
 ## Reports an error
 
 ```ts
@@ -54,6 +64,16 @@ export class CollectionInitializer {
 }
 
 const isCollectionEmpty = (size: number): boolean => size === 0;
+```
+
+```ts
+const DEFAULT_PAGE_SIZE = 100;
+const httpsAgent = new https.Agent({ keepAlive: true });
+
+export class CollectionInitializer {
+  readonly pageSize = DEFAULT_PAGE_SIZE;
+  readonly agent = httpsAgent;
+}
 ```
 
 ## Disable the rule
