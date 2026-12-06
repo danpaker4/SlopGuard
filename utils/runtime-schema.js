@@ -158,3 +158,24 @@ function getSchemaLibrary(expression, sourceCode, seen) {
 export function isRuntimeSchema(expression, sourceCode) {
   return getSchemaLibrary(expression, sourceCode, new Set()) !== undefined;
 }
+
+function getPropertyValue(property) {
+  return property.type === 'SpreadElement' ? property.argument : property.value;
+}
+
+function getElementValue(element) {
+  return element?.type === 'SpreadElement' ? element.argument : element;
+}
+
+export function containsRuntimeSchema(expression, sourceCode) {
+  const value = unwrapTypeScriptExpression(expression);
+  if (value?.type === 'ObjectExpression') {
+    return value.properties.some(property => containsRuntimeSchema(getPropertyValue(property), sourceCode));
+  }
+
+  if (value?.type === 'ArrayExpression') {
+    return value.elements.some(element => containsRuntimeSchema(getElementValue(element), sourceCode));
+  }
+
+  return isRuntimeSchema(value, sourceCode);
+}

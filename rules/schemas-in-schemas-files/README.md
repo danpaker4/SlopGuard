@@ -1,6 +1,6 @@
 # `slopguard/schemas-in-schemas-files`
 
-Requires file-level Zod and Joi schema declarations and direct default exports of those schemas to be in files with a `schemas` filename segment, such as `schemas.ts` or `user.schemas.ts`. The rule recognizes imports from either library, chained schema builders, and schemas derived from those declarations in the same file. Local schemas inside functions and blocks can appear in any file.
+Requires file-level Zod and Joi schema declarations and direct default exports of those schemas to be in files with a `schemas` filename segment, such as `schemas.ts` or `user.schemas.ts`. The rule recognizes imports from either library, chained schema builders, and schemas derived from those declarations in the same file. It also reports object and array literals that hold such a schema at any depth, such as a Fastify route schema with `params` and `body` entries. Literals that only reference schemas imported from another file are allowed. Local schemas inside functions and blocks can appear in any file.
 
 ## Allowed
 
@@ -24,6 +24,14 @@ export function isValidUser(input: unknown): boolean {
 }
 ```
 
+`user.routes.ts`
+
+```ts
+import { userSchema } from './user.schemas';
+
+export const createUserRouteSchema = { body: userSchema };
+```
+
 ## Reports an error
 
 `user.ts`
@@ -40,6 +48,18 @@ export const userSchema = z.object({ name: z.string() });
 import Joi from 'joi';
 
 const pageSchema = Joi.object({ skip: Joi.number().required() });
+```
+
+`user.routes.ts`
+
+```typescript
+import type { FastifySchema } from 'fastify';
+import { z } from 'zod';
+
+export const createUserRouteSchema = {
+  body: z.object({ name: z.string() }),
+  response: { 201: z.object({ id: z.string() }) },
+} satisfies FastifySchema;
 ```
 
 ## Disable the rule

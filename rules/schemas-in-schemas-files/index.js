@@ -1,6 +1,6 @@
 import { basename } from 'node:path';
 import { getFileLevelConst, unwrapTypeScriptExpression } from '../../utils/declarations.js';
-import { isRuntimeSchema } from '../../utils/runtime-schema.js';
+import { containsRuntimeSchema } from '../../utils/runtime-schema.js';
 
 export default {
   meta: {
@@ -20,14 +20,14 @@ export default {
       VariableDeclaration(node) {
         const declaration = getFileLevelConst(node);
         if (declaration && node.declarations.some(declarator => (
-          declarator.id.type === 'Identifier' && isRuntimeSchema(declarator.init, context.sourceCode)
+          declarator.id.type === 'Identifier' && containsRuntimeSchema(declarator.init, context.sourceCode)
         ))) {
           context.report({ node: declaration, messageId: 'wrongFilename' });
         }
       },
       ExportDefaultDeclaration(node) {
         const value = unwrapTypeScriptExpression(node.declaration);
-        if (value.type !== 'Identifier' && isRuntimeSchema(value, context.sourceCode)) {
+        if (value.type !== 'Identifier' && containsRuntimeSchema(value, context.sourceCode)) {
           context.report({ node, messageId: 'wrongFilename' });
         }
       },
