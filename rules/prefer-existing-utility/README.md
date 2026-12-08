@@ -8,10 +8,12 @@ The rule recognizes zero-length checks by syntax. Confirm the value is an array 
 
 Use `hasIn` for property checks that include inherited properties. Put the call inside a named type guard to preserve TypeScript narrowing at the call site. Pass `[key]` to check a single property, including keys that contain dots.
 
+Use Lodash type guards instead of `typeof` comparisons for `'string'`, `'number'`, `'boolean'`, `'symbol'`, and `'function'` (`isString`, `isNumber`, `isBoolean`, `isSymbol`, `isFunction`) and instead of `instanceof` checks for built-in types (`Error`, `Date`, `RegExp`, `Map`, `Set`, `WeakMap`, `WeakSet` via `isError`, `isDate`, `isRegExp`, `isMap`, `isSet`, `isWeakMap`, `isWeakSet`).
+
 ## Allowed
 
 ```js
-import { isEmpty, isNil, isNull, isUndefined } from 'lodash-es';
+import { isEmpty, isError, isNil, isNull, isString, isUndefined } from 'lodash-es';
 
 const shouldClear = isNull(value);
 const missing = isNil(value);
@@ -19,6 +21,8 @@ const present = !isNil(value);
 const hasCause = !isUndefined(cause);
 const empty = isEmpty(items);
 const hasItems = !isEmpty(items);
+const text = isString(input) ? input : '';
+const failure = isError(err) ? err.message : String(err);
 ```
 
 ```ts
@@ -41,6 +45,8 @@ const present = undefined !== value;
 const empty = items.length === 0;
 const hasItems = 0 !== items.length;
 const hasData = 'data' in payload;
+const text = typeof input === 'string' ? input : '';
+const failure = err instanceof Error ? err.message : String(err);
 ```
 
 ## Disable the rule

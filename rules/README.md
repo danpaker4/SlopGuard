@@ -20,7 +20,7 @@
 - [`slopguard/no-typeof-outside-guards`](./no-typeof-outside-guards/README.md) requires runtime `typeof` checks to be in named type guards, except for existence checks.
 - [`slopguard/no-unsafe-dictionary-values`](./no-unsafe-dictionary-values/README.md) reports `any`, `object`, and `{}` as dictionary value types.
 - [`slopguard/no-var`](./no-var/README.md) reports `var` declarations.
-- [`slopguard/prefer-existing-utility`](./prefer-existing-utility/README.md) prefers Lodash utilities for null and undefined comparisons, zero-length checks, and property checks.
+- [`slopguard/prefer-existing-utility`](./prefer-existing-utility/README.md) prefers Lodash utilities for null and undefined comparisons, zero-length checks, property checks, primitive `typeof` checks, and built-in `instanceof` checks.
 - [`slopguard/prefer-named-predicates`](./prefer-named-predicates/README.md) requires a named predicate or existing utility for comparisons.
 - [`slopguard/schemas-in-schemas-files`](./schemas-in-schemas-files/README.md) requires file-level Zod and Joi schemas, including object and array literals that hold them, to be declared in files with a `schemas` filename segment, such as `schemas.ts` or `user.schemas.ts`.
 - [`slopguard/single-line-imports`](./single-line-imports/README.md) requires one single-line import declaration per module specifier.

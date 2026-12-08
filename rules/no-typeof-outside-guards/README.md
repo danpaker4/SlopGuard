@@ -5,18 +5,18 @@ Put runtime `typeof` checks in a named type guard so the validation has a reusab
 ## Reports an error
 
 ```ts
-export function formatDisplayName(input: unknown): string {
-  return typeof input === 'string' ? input.trim() : 'Guest';
+export function formatIdentifier(input: unknown): string {
+  return typeof input === 'bigint' ? input.toString() : 'unknown';
 }
 ```
 
 ## Allowed
 
 ```ts
-const isString = (input: unknown): input is string => typeof input === 'string';
+const isBigInt = (input: unknown): input is bigint => typeof input === 'bigint';
 
-export function formatDisplayName(input: unknown): string {
-  return isString(input) ? input.trim() : 'Guest';
+export function formatIdentifier(input: unknown): string {
+  return isBigInt(input) ? input.toString() : 'unknown';
 }
 ```
 
