@@ -14,7 +14,7 @@ import noHelpersInClassFiles from './rules/no-helpers-in-class-files/index.js';
 import noLet from './rules/no-let/index.js';
 import noMeaninglessUnknownAliases from './rules/no-meaningless-unknown-aliases/index.js';
 import noNestedNamedFunctions from './rules/no-nested-named-functions/index.js';
-import noObjectParameters from './rules/no-object-parameters/index.js';
+import noObjectType from './rules/no-object-type/index.js';
 import noRedundantTypeof from './rules/no-redundant-typeof/index.js';
 import noTypeofOutsideGuards from './rules/no-typeof-outside-guards/index.js';
 import noUnsafeDictionaryValues from './rules/no-unsafe-dictionary-values/index.js';
@@ -47,7 +47,7 @@ export default {
     'no-let': noLet,
     'no-meaningless-unknown-aliases': noMeaninglessUnknownAliases,
     'no-nested-named-functions': noNestedNamedFunctions,
-    'no-object-parameters': noObjectParameters,
+    'no-object-type': noObjectType,
     'no-redundant-typeof': noRedundantTypeof,
     'no-typeof-outside-guards': noTypeofOutsideGuards,
     'no-unsafe-dictionary-values': noUnsafeDictionaryValues,

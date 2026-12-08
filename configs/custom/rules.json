@@ -15,7 +15,7 @@
     "slopguard/no-let": "error",
     "slopguard/no-meaningless-unknown-aliases": "error",
     "slopguard/no-nested-named-functions": "error",
-    "slopguard/no-object-parameters": "error",
+    "slopguard/no-object-type": "error",
     "slopguard/no-redundant-typeof": "error",
     "slopguard/no-typeof-outside-guards": "error",
     "slopguard/no-unsafe-dictionary-values": "error",

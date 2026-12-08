@@ -15,7 +15,7 @@
 - [`slopguard/no-let`](./no-let/README.md) reports `let` declarations.
 - [`slopguard/no-meaningless-unknown-aliases`](./no-meaningless-unknown-aliases/README.md) reports type aliases whose right-hand side is `unknown`.
 - [`slopguard/no-nested-named-functions`](./no-nested-named-functions/README.md) reports named helpers declared inside another function.
-- [`slopguard/no-object-parameters`](./no-object-parameters/README.md) reports `object` as a function parameter type.
+- [`slopguard/no-object-type`](./no-object-type/README.md) reports the TypeScript `object` type, except as a `WeakMap`, `WeakSet`, or `WeakRef` key type argument.
 - [`slopguard/no-redundant-typeof`](./no-redundant-typeof/README.md) reports redundant `typeof` checks.
 - [`slopguard/no-typeof-outside-guards`](./no-typeof-outside-guards/README.md) requires runtime `typeof` checks to be in named type guards, except for existence checks.
 - [`slopguard/no-unsafe-dictionary-values`](./no-unsafe-dictionary-values/README.md) reports `any`, `object`, and `{}` as dictionary value types.
