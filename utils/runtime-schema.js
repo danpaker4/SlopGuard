@@ -1,3 +1,4 @@
+import { basename } from 'node:path';
 import { unwrapTypeScriptExpression } from './declarations.js';
 
 const zodPackages = /^(?:zod(?:\/(?:v3|v4|mini|v4\/mini))?|@zod\/mini)$/u;
@@ -105,10 +106,74 @@ function isJoiNamespace(expression, sourceCode) {
   return value.type === 'Identifier' && joiNamespaces.has(getSchemaImportName(value, sourceCode, joiPackages));
 }
 
-function getSchemaLibrary(expression, sourceCode, seen) {
+function isImportedSchemaBinding(definition, segment) {
+  if (definition?.type !== 'ImportBinding') {
+    return false;
+  }
+
+  const specifier = definition.node;
+  const declaration = specifier.parent;
+
+  if (declaration.importKind === 'type' || specifier.importKind === 'type') {
+    return false;
+  }
+
+  if (segment && basename(declaration.source.value).split('.').includes(segment)) {
+    return true;
+  }
+
+  const importedName = specifier.type === 'ImportSpecifier'
+    ? (specifier.imported.name ?? specifier.imported.value)
+    : specifier.local.name;
+
+  return /schema/iu.test(importedName);
+}
+
+function isSchemaFactoryFunction(expression, sourceCode, seen, options) {
+  const value = unwrapTypeScriptExpression(expression);
+
+  if (!value || (value.type !== 'ArrowFunctionExpression' && value.type !== 'FunctionExpression' && value.type !== 'FunctionDeclaration')) {
+    return false;
+  }
+
+  if (value.body.type !== 'BlockStatement') {
+    return containsRuntimeSchemaWithSeen(value.body, sourceCode, seen, options);
+  }
+
+  const returns = value.body.body.filter((stmt) => stmt.type === 'ReturnStatement');
+
+  return returns.length > 0 && returns.every((stmt) => containsRuntimeSchemaWithSeen(stmt.argument, sourceCode, seen, options));
+}
+
+const jsonSchemaKeys = new Set(['$jsonSchema', '$schema', 'bsonType']);
+
+function isJsonSchemaObject(node) {
+  if (node?.type !== 'ObjectExpression') {
+    return false;
+  }
+
+  return node.properties.some((property) => {
+    if (property.type !== 'Property' || property.computed) {
+      return false;
+    }
+
+    const keyName = property.key.type === 'Identifier'
+      ? property.key.name
+      : (property.key.type === 'Literal' && typeof property.key.value === 'string' ? property.key.value : undefined);
+
+    return Boolean(keyName && jsonSchemaKeys.has(keyName));
+  });
+}
+
+function getSchemaLibrary(expression, sourceCode, seen, options) {
   const value = unwrapTypeScriptExpression(expression);
   if (value?.type === 'Identifier') {
     const definition = getDefinition(value, sourceCode);
+
+    if (options?.allowImportedSchemas && isImportedSchemaBinding(definition, options.segment)) {
+      return 'imported';
+    }
+
     const declarator = definition?.node;
     if (definition?.type !== 'Variable' || declarator.parent.kind !== 'const' ||
         declarator.id.type !== 'Identifier' || seen.has(declarator)) {
@@ -116,7 +181,11 @@ function getSchemaLibrary(expression, sourceCode, seen) {
     }
 
     seen.add(declarator);
-    return getSchemaLibrary(declarator.init, sourceCode, seen);
+    if (options?.allowImportedSchemas && containsRuntimeSchemaWithSeen(declarator.init, sourceCode, seen, options)) {
+      return 'imported';
+    }
+
+    return getSchemaLibrary(declarator.init, sourceCode, seen, options);
   }
 
   if (value?.type !== 'CallExpression') {
@@ -129,7 +198,33 @@ function getSchemaLibrary(expression, sourceCode, seen) {
       return 'zod';
     }
 
-    return joiFactories.has(getSchemaImportName(callee, sourceCode, joiPackages)) ? 'joi' : undefined;
+    if (joiFactories.has(getSchemaImportName(callee, sourceCode, joiPackages))) {
+      return 'joi';
+    }
+
+    if (options?.allowImportedSchemas) {
+      const definition = getDefinition(callee, sourceCode);
+
+      if (isImportedSchemaBinding(definition, options.segment)) {
+        return 'imported';
+      }
+
+      if (definition?.type === 'FunctionName' && !seen.has(definition.node)) {
+        seen.add(definition.node);
+
+        return isSchemaFactoryFunction(definition.node, sourceCode, seen, options) ? 'imported' : undefined;
+      }
+
+      const declarator = definition?.node;
+
+      if (definition?.type === 'Variable' && declarator.parent.kind === 'const' && !seen.has(declarator)) {
+        seen.add(declarator);
+
+        return isSchemaFactoryFunction(declarator.init, sourceCode, seen, options) ? 'imported' : undefined;
+      }
+    }
+
+    return undefined;
   }
 
   if (callee.type !== 'MemberExpression') {
@@ -148,15 +243,23 @@ function getSchemaLibrary(expression, sourceCode, seen) {
   const buildsZodSchema = zodBuilders.has(method) || (method === 'meta' && value.arguments.length > 0);
   const buildsJoiSchema = joiBuilders.has(method);
   if (buildsZodSchema || buildsJoiSchema) {
-    const library = getSchemaLibrary(callee.object, sourceCode, seen);
-    if ((library === 'zod' && buildsZodSchema) || (library === 'joi' && buildsJoiSchema)) {
+    const library = getSchemaLibrary(callee.object, sourceCode, seen, options);
+    if (
+      (library === 'zod' && buildsZodSchema) ||
+      (library === 'joi' && buildsJoiSchema) ||
+      (library === 'imported' && (buildsZodSchema || buildsJoiSchema))
+    ) {
       return library;
     }
   }
 }
 
-export function isRuntimeSchema(expression, sourceCode) {
-  return getSchemaLibrary(expression, sourceCode, new Set()) !== undefined;
+export function isRuntimeSchema(expression, sourceCode, options) {
+  return getSchemaLibrary(expression, sourceCode, new Set(), options) !== undefined;
+}
+
+export function isRuntimeSchemaFactory(expression, sourceCode, options) {
+  return isSchemaFactoryFunction(expression, sourceCode, new Set(), options);
 }
 
 function getPropertyValue(property) {
@@ -167,15 +270,23 @@ function getElementValue(element) {
   return element?.type === 'SpreadElement' ? element.argument : element;
 }
 
-export function containsRuntimeSchema(expression, sourceCode) {
+function containsRuntimeSchemaWithSeen(expression, sourceCode, seen, options) {
   const value = unwrapTypeScriptExpression(expression);
   if (value?.type === 'ObjectExpression') {
-    return value.properties.some(property => containsRuntimeSchema(getPropertyValue(property), sourceCode));
+    if (options?.allowImportedSchemas && isJsonSchemaObject(value)) {
+      return true;
+    }
+
+    return value.properties.some(property => containsRuntimeSchemaWithSeen(getPropertyValue(property), sourceCode, seen, options));
   }
 
   if (value?.type === 'ArrayExpression') {
-    return value.elements.some(element => containsRuntimeSchema(getElementValue(element), sourceCode));
+    return value.elements.some(element => containsRuntimeSchemaWithSeen(getElementValue(element), sourceCode, seen, options));
   }
 
-  return isRuntimeSchema(value, sourceCode);
+  return getSchemaLibrary(value, sourceCode, seen, options) !== undefined;
+}
+
+export function containsRuntimeSchema(expression, sourceCode, options) {
+  return containsRuntimeSchemaWithSeen(expression, sourceCode, new Set(), options);
 }
