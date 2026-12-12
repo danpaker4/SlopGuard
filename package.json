@@ -1,6 +1,6 @@
 {
   "name": "slopguard-plugin",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Custom lint rules for ESLint and Oxlint",
   "keywords": [
     "eslint",
