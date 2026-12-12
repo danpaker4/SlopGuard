@@ -1,5 +1,10 @@
 # SlopGuard
 
+[![license](https://img.shields.io/npm/l/slopguard-plugin)](./LICENSE)
+[![node](https://img.shields.io/node/v/slopguard-plugin)](#requirements)
+[![eslint](https://img.shields.io/npm/dependency-version/slopguard-plugin/peer/eslint)](https://eslint.org)
+[![oxlint](https://img.shields.io/npm/dependency-version/slopguard-plugin/peer/oxlint)](https://oxc.rs/docs/guide/usage/linter)
+
 Custom lint rules for ESLint and Oxlint.
 
 ## Installation
