@@ -4,9 +4,9 @@
 
 <p align="center">
   <a href="./LICENSE"><img alt="license" src="https://img.shields.io/npm/l/slopguard-plugin"></a>
-  <a href="#requirements"><img alt="node" src="https://img.shields.io/node/v/slopguard-plugin"></a>
-  <a href="https://eslint.org"><img alt="eslint" src="https://img.shields.io/npm/dependency-version/slopguard-plugin/peer/eslint"></a>
-  <a href="https://oxc.rs/docs/guide/usage/linter"><img alt="oxlint" src="https://img.shields.io/npm/dependency-version/slopguard-plugin/peer/oxlint"></a>
+  <a href="#requirements"><img alt="node" src="https://img.shields.io/badge/node-20.19%2B%20%7C%2022.13%2B%20%7C%2024%2B-44bb00"></a>
+  <a href="https://eslint.org"><img alt="eslint" src="https://img.shields.io/badge/eslint-9%20%7C%2010-007ec6"></a>
+  <a href="https://oxc.rs/docs/guide/usage/linter"><img alt="oxlint" src="https://img.shields.io/badge/oxlint-1.55%2B-007ec6"></a>
 </p>
 
 ## Installation
