@@ -1,6 +1,6 @@
 # SlopGuard
 
-<p align="center">Custom lint rules for ESLint and Oxlint.</p>
+<p align="center"><strong>Custom lint rules for ESLint and Oxlint.</strong></p>
 
 <p align="center">
   <a href="./LICENSE"><img alt="license" src="https://img.shields.io/npm/l/slopguard-plugin"></a>
