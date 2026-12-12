@@ -1,9 +1,11 @@
 # SlopGuard
 
-[![license](https://img.shields.io/npm/l/slopguard-plugin)](./LICENSE)
-[![node](https://img.shields.io/node/v/slopguard-plugin)](#requirements)
-[![eslint](https://img.shields.io/npm/dependency-version/slopguard-plugin/peer/eslint)](https://eslint.org)
-[![oxlint](https://img.shields.io/npm/dependency-version/slopguard-plugin/peer/oxlint)](https://oxc.rs/docs/guide/usage/linter)
+<p align="center">
+  <a href="./LICENSE"><img alt="license" src="https://img.shields.io/npm/l/slopguard-plugin"></a>
+  <a href="#requirements"><img alt="node" src="https://img.shields.io/node/v/slopguard-plugin"></a>
+  <a href="https://eslint.org"><img alt="eslint" src="https://img.shields.io/npm/dependency-version/slopguard-plugin/peer/eslint"></a>
+  <a href="https://oxc.rs/docs/guide/usage/linter"><img alt="oxlint" src="https://img.shields.io/npm/dependency-version/slopguard-plugin/peer/oxlint"></a>
+</p>
 
 Custom lint rules for ESLint and Oxlint.
 
