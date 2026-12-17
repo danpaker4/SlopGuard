@@ -20,7 +20,6 @@ These rules are enabled by the `existing` and `combined` presets for ESLint and 
 | `import-x/no-relative-packages` | `"error"` | Flags relative imports that cross package boundaries. |
 | `import-x/no-self-import` | `"error"` | Flags modules that import themselves. |
 | `max-lines` | `"error"` | Limits a file to 300 lines, excluding blank lines and comments. |
-| `max-lines-per-function` | `"error"` | Limits a function to 40 lines, excluding blank lines and comment-only lines. |
 | `no-console` | `"error"` | Allows `console.warn`, `console.error`, and `console.info` and flags other console calls. |
 | `no-magic-numbers` | `"error"` | Requires named constants for numbers such as timeouts and limits. Allows `-1`, `0`, `1`, array indexes, and numbers in TypeScript enums, literal types, type indexes, and readonly fields. |
 | `promise/always-return` | `"error"` | Requires `.then()` callbacks to return a value or throw. |
