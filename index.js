@@ -5,6 +5,7 @@ import blankLinesBetweenControlFlowGroups from './rules/blank-lines-between-cont
 import blankLinesBetweenDeclarations from './rules/blank-lines-between-declarations/index.js';
 import constsInConstsFiles from './rules/consts-in-consts-files/index.js';
 import maxFilesPerDirectory from './rules/max-files-per-directory/index.js';
+import maxLinesPerFunction from './rules/max-lines-per-function/index.js';
 import namedTypesInFunctions from './rules/named-types-in-functions/index.js';
 import noAny from './rules/no-any/index.js';
 import noChainedAssertions from './rules/no-chained-assertions/index.js';
@@ -39,6 +40,7 @@ export default {
     'blank-lines-between-declarations': blankLinesBetweenDeclarations,
     'consts-in-consts-files': constsInConstsFiles,
     'max-files-per-directory': maxFilesPerDirectory,
+    'max-lines-per-function': maxLinesPerFunction,
     'named-types-in-functions': namedTypesInFunctions,
     'no-any': noAny,
     'no-chained-assertions': noChainedAssertions,

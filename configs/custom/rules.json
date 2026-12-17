@@ -6,6 +6,7 @@
     "slopguard/blank-lines-between-declarations": "error",
     "slopguard/consts-in-consts-files": "error",
     "slopguard/max-files-per-directory": "error",
+    "slopguard/max-lines-per-function": "error",
     "slopguard/named-types-in-functions": "error",
     "slopguard/no-any": "error",
     "slopguard/no-chained-assertions": "error",
