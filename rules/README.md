@@ -26,4 +26,4 @@
 - [`slopguard/prefer-named-predicates`](./prefer-named-predicates/README.md) requires a named predicate or existing utility for comparisons.
 - [`slopguard/schemas-in-schemas-files`](./schemas-in-schemas-files/README.md) requires file-level Zod and Joi schemas, including object and array literals that hold them, to be declared in files with a `schemas` filename segment, and reports non-schema runtime declarations inside those files.
 - [`slopguard/single-line-imports`](./single-line-imports/README.md) requires one single-line import declaration per module specifier.
-- [`slopguard/types-in-types-files`](./types-in-types-files/README.md) requires type aliases and interfaces to be declared in files such as `types.ts` and `user.types.ts`, or in files with a `.port` or `.ports` segment.
+- [`slopguard/types-in-types-files`](./types-in-types-files/README.md) requires type aliases and interfaces to be declared in files such as `types.ts` and `user.types.ts`, or in files with a `.port` or `.ports` segment, and reports runtime declarations inside those files.
